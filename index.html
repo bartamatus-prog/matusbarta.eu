@@ -40,8 +40,9 @@
 @font-face{font-family:Arch;src:url(fonts/archivo-latin-ext-wdth-normal.woff2) format('woff2');font-display:swap;font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-024F,U+1E00-1EFF}
 :root{--stone:#CDC8BF;--ink:#1E1C1D;--white:#fff;--blue:#2F5BFF;--frame:10px}
 *{box-sizing:border-box;margin:0;padding:0}
+img{height:auto}
 html{background:var(--ink)}
-body{font-family:Arch,Arial,sans-serif;color:var(--ink);background:var(--stone);margin:var(--frame);border-radius:14px;overflow-x:clip;min-height:100vh}
+body{font-family:Arch,Arial,sans-serif;color:var(--ink);background:var(--stone);margin:var(--frame);border-radius:14px;overflow-x:clip;min-height:100vh;height:100svh}
 a{color:inherit;text-decoration:none}
 .w{font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:.9;letter-spacing:-.01em}
 .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
@@ -68,7 +69,7 @@ a{color:inherit;text-decoration:none}
 /* hero */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
 .deck{position:absolute;left:50%;top:46%;width:min(30vw,330px);aspect-ratio:3/4;transform:translate(-50%,-50%)}
-.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .6s;will-change:transform}
+.deck img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transition:transform .8s cubic-bezier(.2,.8,.2,1);will-change:transform;backface-visibility:hidden}
 .hero .big{position:absolute;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;font-size:clamp(34px,10.4vw,175px)}
 .hero .sub{position:absolute;left:22px;top:44%;max-width:240px;font-size:14px;line-height:1.45}
 .hero .sub b{display:block;font-stretch:125%;font-weight:800;font-size:12px;letter-spacing:.14em;margin-bottom:10px}
@@ -93,9 +94,9 @@ a{color:inherit;text-decoration:none}
 .work .head h2{font-size:clamp(40px,8vw,120px)}
 .work .count{font-size:clamp(14px,1.4vw,18px);font-weight:700}
 .track{display:flex;gap:18px;padding:8px 22px 44px;align-items:center;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}.track::-webkit-scrollbar{display:none}.track.drag{cursor:grabbing}
-.track figure{flex:0 0 auto;height:62vh;position:relative}
-.track figure.sq{height:54vh}
-.track figure.wide{height:44vh}
+.track figure{flex:0 0 auto;height:62vh;height:62svh;position:relative}
+.track figure.sq{height:54vh;height:54svh}
+.track figure.wide{height:44vh;height:44svh}
 .track img{height:100%;width:auto;display:block;border-radius:6px;transition:transform .5s,filter .5s;filter:saturate(1.02)}
 .track figure:hover img{transform:scale(1.02) rotate(-.6deg)}
 .track figcaption{position:absolute;left:0;bottom:-26px}
@@ -196,9 +197,9 @@ a{color:inherit;text-decoration:none}
 .slab{display:flex;flex-direction:column;gap:6px}
 .slab b{font-stretch:125%;font-weight:800;text-transform:uppercase;font-size:24px;line-height:1}
 .sstrip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
-.sstrip img{height:46vh;width:auto;border-radius:8px;scroll-snap-align:start;flex:0 0 auto;transition:transform .5s}
+.sstrip img{height:46vh;height:46svh;width:auto;border-radius:8px;scroll-snap-align:start;flex:0 0 auto;transition:transform .5s}
 .sstrip img:hover{transform:translateY(-6px)}
-@media (max-width:820px){.srow{grid-template-columns:1fr}.slab{flex-direction:row;align-items:baseline;gap:12px}.sstrip img{height:52vh}.series{padding:90px 18px 40px}}
+@media (max-width:820px){.srow{grid-template-columns:1fr}.slab{flex-direction:row;align-items:baseline;gap:12px}.sstrip img{height:52vh;height:52svh}.series{padding:90px 18px 40px}}
 
 
 /* EEST projekt */
@@ -236,7 +237,7 @@ a{color:inherit;text-decoration:none}
 .cur{position:fixed;left:0;top:0;z-index:60;width:34px;height:34px;color:var(--blue);pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s;display:none}
 @media (hover:hover){.cur{display:block}}
 
-.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease-out,transform .6s ease-out}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:820px){
@@ -250,7 +251,7 @@ a{color:inherit;text-decoration:none}
  .phones{grid-template-columns:1fr 1fr;gap:12px}
  .phone{padding:16px;border-radius:20px}.phone h3{font-size:13px}
  .work{padding:90px 0 50px}.work .ar{display:none}.work .ctl .count{margin-right:0}
- .track figure{height:56vh}.track figure.wide{height:34vh}
+ .track figure{height:56vh;height:56svh}.track figure.wide{height:34vh;height:34svh}
 }
 </style>
 </head>
@@ -290,17 +291,17 @@ a{color:inherit;text-decoration:none}
 
 <section class="series" id="serie">
  <div class="head"><h2 class="w rv">Série</h2><span class="mono rv">Editoriály · príbehy v sériách</span></div>
- <div class="srow rv"><div class="slab"><span class="mono">01</span><b>Zlaté svetlo</b><span class="mono">4 foto</span></div><div class="sstrip"><img decoding="async" src="img/s_gold3.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/s_gold2.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/s_gold4.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/s_gold1.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">02</span><b>Oranžová</b><span class="mono">3 foto</span></div><div class="sstrip"><img decoding="async" src="img/s_or4.jpg" alt="Oranžová – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/f_orange.jpg" alt="Oranžová – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/f_red.jpg" alt="Oranžová – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">03</span><b>Western</b><span class="mono">2 foto</span></div><div class="sstrip"><img decoding="async" src="img/s_west1.jpg" alt="Western – editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/s_west2.jpg" alt="Western – editoriál, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">04</span><b>Pletené</b><span class="mono">3 foto</span></div><div class="sstrip"><img decoding="async" src="img/s_knit1.jpg" alt="Pletené – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/s_knit2.jpg" alt="Pletené – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/09.jpg" alt="Pletené – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">05</span><b>Copper</b><span class="mono">2 foto</span></div><div class="sstrip"><img decoding="async" src="img/s_red1.jpg" alt="Copper – portrétna séria, Matúš Barta" loading="lazy"><img decoding="async" src="img/s_red2.jpg" alt="Copper – portrétna séria, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">06</span><b>Platinum</b><span class="mono">3 foto</span></div><div class="sstrip"><img decoding="async" src="img/b_bl1.jpg" alt="Platinum – fashion portrét, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_bl2.jpg" alt="Platinum – fashion portrét, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_bl3.jpg" alt="Platinum – fashion portrét, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">07</span><b>Legs up</b><span class="mono">4 foto</span></div><div class="sstrip"><img decoding="async" src="img/b_leg1.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_leg2.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_leg3.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_leg4.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">08</span><b>Dobové portréty</b><span class="mono">5 foto</span></div><div class="sstrip"><img decoding="async" src="img/b_hi1.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_hi2.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_hi3.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_hi4.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_hi5.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">09</span><b>Open space</b><span class="mono">3 foto</span></div><div class="sstrip"><img decoding="async" src="img/b_of1.jpg" alt="Open space – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_of2.jpg" alt="Open space – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_of3.jpg" alt="Open space – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">10</span><b>Noir</b><span class="mono">3 foto</span></div><div class="sstrip"><img decoding="async" src="img/b_nr1.jpg" alt="Noir – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_nr2.jpg" alt="Noir – fashion editoriál, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_nr3.jpg" alt="Noir – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
- <div class="srow rv"><div class="slab"><span class="mono">11</span><b>Amber</b><span class="mono">2 foto</span></div><div class="sstrip"><img decoding="async" src="img/b_am1.jpg" alt="Amber – portrétne fotenie v ateliéri, Matúš Barta" loading="lazy"><img decoding="async" src="img/b_am2.jpg" alt="Amber – portrétne fotenie v ateliéri, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">01</span><b>Zlaté svetlo</b><span class="mono">4 foto</span></div><div class="sstrip"><img width="731" height="1300" decoding="async" src="img/s_gold3.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"><img width="753" height="1300" decoding="async" src="img/s_gold2.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"><img width="731" height="1300" decoding="async" src="img/s_gold4.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"><img width="785" height="1183" decoding="async" src="img/s_gold1.jpg" alt="Zlaté svetlo – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">02</span><b>Oranžová</b><span class="mono">3 foto</span></div><div class="sstrip"><img width="755" height="1300" decoding="async" src="img/s_or4.jpg" alt="Oranžová – fashion editoriál, Matúš Barta" loading="lazy"><img width="1125" height="1159" decoding="async" src="img/f_orange.jpg" alt="Oranžová – fashion editoriál, Matúš Barta" loading="lazy"><img width="1125" height="1129" decoding="async" src="img/f_red.jpg" alt="Oranžová – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">03</span><b>Western</b><span class="mono">2 foto</span></div><div class="sstrip"><img width="731" height="1300" decoding="async" src="img/s_west1.jpg" alt="Western – editoriál, Matúš Barta" loading="lazy"><img width="731" height="1300" decoding="async" src="img/s_west2.jpg" alt="Western – editoriál, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">04</span><b>Pletené</b><span class="mono">3 foto</span></div><div class="sstrip"><img width="1040" height="1300" decoding="async" src="img/s_knit1.jpg" alt="Pletené – fashion editoriál, Matúš Barta" loading="lazy"><img width="1040" height="1300" decoding="async" src="img/s_knit2.jpg" alt="Pletené – fashion editoriál, Matúš Barta" loading="lazy"><img width="971" height="1100" decoding="async" src="img/09.jpg" alt="Pletené – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">05</span><b>Copper</b><span class="mono">2 foto</span></div><div class="sstrip"><img width="731" height="1300" decoding="async" src="img/s_red1.jpg" alt="Copper – portrétna séria, Matúš Barta" loading="lazy"><img width="1040" height="1300" decoding="async" src="img/s_red2.jpg" alt="Copper – portrétna séria, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">06</span><b>Platinum</b><span class="mono">3 foto</span></div><div class="sstrip"><img width="378" height="505" decoding="async" src="img/b_bl1.jpg" alt="Platinum – fashion portrét, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_bl2.jpg" alt="Platinum – fashion portrét, Matúš Barta" loading="lazy"><img width="378" height="505" decoding="async" src="img/b_bl3.jpg" alt="Platinum – fashion portrét, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">07</span><b>Legs up</b><span class="mono">4 foto</span></div><div class="sstrip"><img width="378" height="506" decoding="async" src="img/b_leg1.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_leg2.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_leg3.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_leg4.jpg" alt="Legs up – fotografia pančúch, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">08</span><b>Dobové portréty</b><span class="mono">5 foto</span></div><div class="sstrip"><img width="378" height="505" decoding="async" src="img/b_hi1.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img width="378" height="451" decoding="async" src="img/b_hi2.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img width="378" height="466" decoding="async" src="img/b_hi3.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_hi4.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_hi5.jpg" alt="Dobové portréty – čiernobiela portrétna fotografia, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">09</span><b>Open space</b><span class="mono">3 foto</span></div><div class="sstrip"><img width="378" height="506" decoding="async" src="img/b_of1.jpg" alt="Open space – fashion editoriál, Matúš Barta" loading="lazy"><img width="378" height="504" decoding="async" src="img/b_of2.jpg" alt="Open space – fashion editoriál, Matúš Barta" loading="lazy"><img width="378" height="504" decoding="async" src="img/b_of3.jpg" alt="Open space – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">10</span><b>Noir</b><span class="mono">3 foto</span></div><div class="sstrip"><img width="378" height="505" decoding="async" src="img/b_nr1.jpg" alt="Noir – fashion editoriál, Matúš Barta" loading="lazy"><img width="378" height="506" decoding="async" src="img/b_nr2.jpg" alt="Noir – fashion editoriál, Matúš Barta" loading="lazy"><img width="378" height="505" decoding="async" src="img/b_nr3.jpg" alt="Noir – fashion editoriál, Matúš Barta" loading="lazy"></div></div>
+ <div class="srow rv"><div class="slab"><span class="mono">11</span><b>Amber</b><span class="mono">2 foto</span></div><div class="sstrip"><img width="378" height="505" decoding="async" src="img/b_am1.jpg" alt="Amber – portrétne fotenie v ateliéri, Matúš Barta" loading="lazy"><img width="378" height="505" decoding="async" src="img/b_am2.jpg" alt="Amber – portrétne fotenie v ateliéri, Matúš Barta" loading="lazy"></div></div>
 </section>
 
 <section class="about" id="o-mne">
@@ -314,39 +315,39 @@ a{color:inherit;text-decoration:none}
    <div><span class="mono">Podcast</span><b>Podcastrofa</b></div>
   </div>
   <p style="margin-top:22px;font-size:15px;opacity:.8">Fotil som pre TV JOJ (seriál SEXTA, OSUD, Behind The Fame), METRO Slovakia, Refresher, festivaly Lovestream, Pohoda a Grape aj divadlo Slzy Janka Borodáča. Asistoval som fotografovi Lukášovi Kimličkovi na kampani pre Eurovea.</p>
-  <figure class="btsf"><img decoding="async" class="bts" src="img/bts.jpg" alt="Matúš asistuje Lukášovi Kimličkovi na kampani pre Eurovea" loading="lazy"><figcaption class="mono">Zo zákulisia · asistencia Lukášovi Kimličkovi na kampani pre Eurovea</figcaption></figure>
+  <figure class="btsf"><img width="732" height="1300" decoding="async" class="bts" src="img/bts.jpg" alt="Matúš asistuje Lukášovi Kimličkovi na kampani pre Eurovea" loading="lazy"><figcaption class="mono">Zo zákulisia · asistencia Lukášovi Kimličkovi na kampani pre Eurovea</figcaption></figure>
  </div>
 </section>
 
 <section class="camp" id="kampane">
  <div class="head"><h2 class="w rv">Kampane</h2><span class="mono rv">Klienti · festivaly · značky</span></div>
  <div class="cgrid">
-  <figure class="cc big rv"><div class="stack"><img decoding="async" loading="lazy" src="img/c_metro1.jpg" alt="METRO Slovakia kampaň"><img decoding="async" loading="lazy" src="img/c_metro2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/c_metro3.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>METRO Slovakia</b><span class="mono">kampaň zamestnávateľskej značky</span></figcaption></figure>
-  <figure class="cc rv"><img decoding="async" loading="lazy" src="img/c_pohoda.jpg" alt="FVLCRVM pre Pohoda Festival"><figcaption><b>Pohoda Festival</b><span class="mono">FVLCRVM · 2025</span></figcaption></figure>
-  <figure class="cc rv"><img decoding="async" loading="lazy" src="img/c_grape.jpg" alt="Kristie Kardio pre Grape Festival"><figcaption><b>Grape Festival</b><span class="mono">Kristie Kardio · 2025</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img decoding="async" loading="lazy" src="img/c_osud1.jpg" alt="TV JOJ seriál OSUD"><img decoding="async" loading="lazy" src="img/c_osud2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>TV JOJ · OSUD</b><span class="mono">kampaň k seriálu · 2026</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img decoding="async" loading="lazy" src="img/ig_postmalone.jpg" alt="Post Malone na Lovestream festivale" style="object-position:center 20%"><img decoding="async" loading="lazy" src="img/ig_acdc.jpg" alt="AC/DC na Lovestream festivale"></div><figcaption><b>Lovestream × TV JOJ</b><span class="mono">interpreti · hlavný mediálny partner</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img decoding="async" loading="lazy" src="img/c_btf1.jpg" alt="Behind The Fame"><img decoding="async" loading="lazy" src="img/c_btf2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Behind The Fame</b><span class="mono">TV JOJ · festival · 2025</span></figcaption></figure>
-   <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img decoding="async" loading="lazy" src="img/sj_1.jpg" alt="Slzy Janka Borodáča"><img decoding="async" loading="lazy" src="img/sj_2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/sj_4.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/sj_3.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Slzy Janka Borodáča</b><span class="mono">divadlo · plagáty a inscenácie</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img decoding="async" loading="lazy" src="img/v_1.jpg" alt="Ventolin VENTOFU merch"><img decoding="async" loading="lazy" src="img/v_2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/v_3.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/v_4.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/v_5.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Ventolin × FVLCRVM</b><span class="mono">VENTOFU tour · merch</span></figcaption></figure>
-  <figure class="cc half rv"><img decoding="async" loading="lazy" src="img/c_refresher.jpg" alt="Refresher rozhovor so Smusiatou"><figcaption><b>Refresher</b><span class="mono">rozhovor · Smusiata</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1042/1209"><img decoding="async" loading="lazy" src="img/c_mask1.jpg" alt="Roman Marcuss The Mask tričko"><img decoding="async" loading="lazy" src="img/c_mask2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Roman Marcuss</b><span class="mono">merch · The Mask tee</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:3/2"><img decoding="async" loading="lazy" src="img/t_stage.jpg" alt="ECO TOUR s Thomasom Puskailerom"><img decoding="async" loading="lazy" src="img/t_actor.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img decoding="async" loading="lazy" src="img/t_astro.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava" style="object-position:center 30%"></div><figcaption><b>ECO TOUR</b><span class="mono">Thomas Puskailer · ekologická šou pre školy</span></figcaption></figure>
+  <figure class="cc big rv"><div class="stack"><img width="1000" height="986" decoding="async" loading="lazy" src="img/c_metro1.jpg" alt="METRO Slovakia kampaň"><img width="1000" height="998" decoding="async" loading="lazy" src="img/c_metro2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="1000" height="1098" decoding="async" loading="lazy" src="img/c_metro3.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>METRO Slovakia</b><span class="mono">kampaň zamestnávateľskej značky</span></figcaption></figure>
+  <figure class="cc rv"><img width="965" height="1060" decoding="async" loading="lazy" src="img/c_pohoda.jpg" alt="FVLCRVM pre Pohoda Festival"><figcaption><b>Pohoda Festival</b><span class="mono">FVLCRVM · 2025</span></figcaption></figure>
+  <figure class="cc rv"><img width="962" height="1060" decoding="async" loading="lazy" src="img/c_grape.jpg" alt="Kristie Kardio pre Grape Festival"><figcaption><b>Grape Festival</b><span class="mono">Kristie Kardio · 2025</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_osud1.jpg" alt="TV JOJ seriál OSUD"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_osud2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>TV JOJ · OSUD</b><span class="mono">kampaň k seriálu · 2026</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="895" height="1200" decoding="async" loading="lazy" src="img/ig_postmalone.jpg" alt="Post Malone na Lovestream festivale" style="object-position:center 20%"><img width="584" height="734" decoding="async" loading="lazy" src="img/ig_acdc.jpg" alt="AC/DC na Lovestream festivale"></div><figcaption><b>Lovestream × TV JOJ</b><span class="mono">interpreti · hlavný mediálny partner</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_btf1.jpg" alt="Behind The Fame"><img width="1000" height="1022" decoding="async" loading="lazy" src="img/c_btf2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Behind The Fame</b><span class="mono">TV JOJ · festival · 2025</span></figcaption></figure>
+   <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_1.jpg" alt="Slzy Janka Borodáča"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_4.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_3.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Slzy Janka Borodáča</b><span class="mono">divadlo · plagáty a inscenácie</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_1.jpg" alt="Ventolin VENTOFU merch"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_3.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_4.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_5.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Ventolin × FVLCRVM</b><span class="mono">VENTOFU tour · merch</span></figcaption></figure>
+  <figure class="cc half rv"><img width="1041" height="1300" decoding="async" loading="lazy" src="img/c_refresher.jpg" alt="Refresher rozhovor so Smusiatou"><figcaption><b>Refresher</b><span class="mono">rozhovor · Smusiata</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1042/1209"><img width="1042" height="1209" decoding="async" loading="lazy" src="img/c_mask1.jpg" alt="Roman Marcuss The Mask tričko"><img width="1044" height="1300" decoding="async" loading="lazy" src="img/c_mask2.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Roman Marcuss</b><span class="mono">merch · The Mask tee</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:3/2"><img width="1179" height="785" decoding="async" loading="lazy" src="img/t_stage.jpg" alt="ECO TOUR s Thomasom Puskailerom"><img width="1179" height="787" decoding="async" loading="lazy" src="img/t_actor.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="868" height="1300" decoding="async" loading="lazy" src="img/t_astro.jpg" alt="Fotografia – Matúš Barta, fotograf Bratislava" style="object-position:center 30%"></div><figcaption><b>ECO TOUR</b><span class="mono">Thomas Puskailer · ekologická šou pre školy</span></figcaption></figure>
  </div>
 </section>
 
 <section class="eest" id="eest">
  <div class="head"><div><span class="mono rv">Projekt · FVLCRVM</span><h2 class="w rv">EEST</h2></div><span class="mono rv">Debutový album · fotka na obal</span></div>
  <div class="egrid">
-  <figure class="rv eb"><img decoding="async" src="img/c_eest1.jpg" alt="FVLCRVM – fotka na obal albumu EEST" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v1.jpg" alt="EEST vinyl – predná strana" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v2.jpg" alt="EEST vinyl – zadná strana" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/c_eest2.jpg" alt="EEST CD v KEIA sáčku" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v3.jpg" alt="EEST vinyl v KEIA sáčku" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v4.jpg" alt="EEST dvojfarebný vinyl" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v5.jpg" alt="EEST vinyl v ruke" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v6.jpg" alt="EEST vinyl – zadná strana v ruke" loading="lazy"></figure>
-  <figure class="rv"><img decoding="async" src="img/eest_v7.jpg" alt="EEST vnútorný obal s textami" loading="lazy"></figure>
+  <figure class="rv eb"><img width="1436" height="1446" decoding="async" src="img/c_eest1.jpg" alt="FVLCRVM – fotka na obal albumu EEST" loading="lazy"></figure>
+  <figure class="rv"><img width="1096" height="1096" decoding="async" src="img/eest_v1.jpg" alt="EEST vinyl – predná strana" loading="lazy"></figure>
+  <figure class="rv"><img width="1096" height="1096" decoding="async" src="img/eest_v2.jpg" alt="EEST vinyl – zadná strana" loading="lazy"></figure>
+  <figure class="rv"><img width="1384" height="1398" decoding="async" src="img/c_eest2.jpg" alt="EEST CD v KEIA sáčku" loading="lazy"></figure>
+  <figure class="rv"><img width="1096" height="1096" decoding="async" src="img/eest_v3.jpg" alt="EEST vinyl v KEIA sáčku" loading="lazy"></figure>
+  <figure class="rv"><img width="1040" height="1096" decoding="async" src="img/eest_v4.jpg" alt="EEST dvojfarebný vinyl" loading="lazy"></figure>
+  <figure class="rv"><img width="822" height="1096" decoding="async" src="img/eest_v5.jpg" alt="EEST vinyl v ruke" loading="lazy"></figure>
+  <figure class="rv"><img width="822" height="1096" decoding="async" src="img/eest_v6.jpg" alt="EEST vinyl – zadná strana v ruke" loading="lazy"></figure>
+  <figure class="rv"><img width="822" height="1096" decoding="async" src="img/eest_v7.jpg" alt="EEST vnútorný obal s textami" loading="lazy"></figure>
  </div>
  <div class="award rv"><span class="mono">Radio_Head Awards 2025 · 2 ocenenia</span><b>Debut roka</b><b>Nahrávka roka · Elektronická hudba</b></div>
  <a class="pill rv" href="https://www.fvlcrvm.com/sk/product-page/eest-vinyl-lp" target="_blank" rel="noopener noreferrer">Album EEST ↗</a>
@@ -355,45 +356,45 @@ a{color:inherit;text-decoration:none}
 <section class="live" id="koncerty">
  <div class="head"><h2 class="w rv">Live</h2><span class="mono rv">Koncerty · festivaly · eventy</span></div>
  <div class="livewall">
-  <figure class="lv rv"><div class="stack lvst"><img decoding="async" loading="lazy" src="img/l_acdc1.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img decoding="async" loading="lazy" src="img/k_acdc2.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img decoding="async" loading="lazy" src="img/l_acdc2.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img decoding="async" loading="lazy" src="img/l_acdc3.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>AC/DC · Lovestream · 4 foto</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img decoding="async" loading="lazy" src="img/l_guetta2.jpg" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img decoding="async" loading="lazy" src="img/l_guetta1.jpg" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img decoding="async" loading="lazy" src="img/l_guetta3.jpg" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>David Guetta · Lovestream · 3 foto</span></figure>
-  <figure class="lv rv w2"><img decoding="async" src="img/k_stage.jpg" alt="The Killers" loading="lazy"><span class=mono>The Killers</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img decoding="async" loading="lazy" src="img/k_rap1.jpg" alt="Porsche Boy, Matúš Barta"><img decoding="async" loading="lazy" src="img/k_rap2.jpg" alt="Porsche Boy, Matúš Barta"></div><span class=mono>Porsche Boy · 2 foto</span></figure>
-  <figure class="lv rv w3"><img decoding="async" src="img/k_smoke.jpg" alt="Injury Reserve" loading="lazy" style="object-position:center 16%"><span class=mono>Injury Reserve</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="378" height="473" decoding="async" loading="lazy" src="img/l_acdc1.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/k_acdc2.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="474" decoding="async" loading="lazy" src="img/l_acdc2.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="472" decoding="async" loading="lazy" src="img/l_acdc3.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>AC/DC · Lovestream · 4 foto</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="378" height="506" decoding="async" loading="lazy" src="img/l_guetta2.jpg" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="506" decoding="async" loading="lazy" src="img/l_guetta1.jpg" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="504" decoding="async" loading="lazy" src="img/l_guetta3.jpg" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>David Guetta · Lovestream · 3 foto</span></figure>
+  <figure class="lv rv w2"><img width="1300" height="869" decoding="async" src="img/k_stage.jpg" alt="The Killers" loading="lazy"><span class=mono>The Killers</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="697" height="1300" decoding="async" loading="lazy" src="img/k_rap1.jpg" alt="Porsche Boy, Matúš Barta"><img width="1008" height="1300" decoding="async" loading="lazy" src="img/k_rap2.jpg" alt="Porsche Boy, Matúš Barta"></div><span class=mono>Porsche Boy · 2 foto</span></figure>
+  <figure class="lv rv w3"><img width="1041" height="1300" decoding="async" src="img/k_smoke.jpg" alt="Injury Reserve" loading="lazy" style="object-position:center 16%"><span class=mono>Injury Reserve</span></figure>
  </div>
 </section>
 
 <section class="tvj" id="tvjoj">
  <div class="head"><div><span class="mono rv">Priečinok · TV JOJ</span><h2 class="w rv">SEXTA</h2></div><span class="mono rv">Seriál TV JOJ · premiéra 12. 1. · týždeň vopred na JOJ play</span></div>
  <div class="tgrid">
-  <figure class="tp rv"><img decoding="async" loading="lazy" src="img/sx_01.jpg" alt="SEXTA plagát"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_02.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_03.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_04.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_05.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_06.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_07.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_08.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_09.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_10.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_11.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_12.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_13.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_14.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_15.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img decoding="async" src="img/sx_16.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tp rv"><img width="557" height="605" decoding="async" loading="lazy" src="img/sx_01.jpg" alt="SEXTA plagát"></figure>
+  <figure class="tv rv"><img width="1002" height="605" decoding="async" src="img/sx_02.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_03.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_04.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_05.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_06.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_07.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_08.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_09.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="897" height="601" decoding="async" src="img/sx_10.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_11.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="897" height="601" decoding="async" src="img/sx_12.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="897" height="601" decoding="async" src="img/sx_13.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_14.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_15.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_16.jpg" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
  </div>
 </section>
 
 <section class="ig" id="instagram">
  <div class="head"><h2 class="w rv">Insta<wbr>gram</h2><a class="pill dark rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer">Sledovať @matus_barta</a></div>
  <div class="igwall">
-  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img decoding="async" src="img/ig_postmalone.jpg" alt="Post Malone" loading="lazy"><span class="mono">Post Malone · Lovestream</span></a>
-  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img decoding="async" src="img/ig_julie1.jpg" alt="Julie Nox" loading="lazy"><span class="mono">Julie Nox</span></a>
-  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img decoding="async" src="img/ig_acdc.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta" loading="lazy"><span class="mono">AC/DC · Lovestream</span></a>
-  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img decoding="async" src="img/ig_mirgova1.jpg" alt="Dominika Mirgová" loading="lazy"><span class="mono">Dominika Mirgová</span></a>
-  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img decoding="async" src="img/ig_nigelmarven.jpg" alt="Nigel Marven" loading="lazy"><span class="mono">Nigel Marven</span></a>
-  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img decoding="async" src="img/ig_merch.jpg" alt="Merch" loading="lazy"><span class="mono">Merch</span></a>
+  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img width="895" height="1200" decoding="async" src="img/ig_postmalone.jpg" alt="Post Malone" loading="lazy"><span class="mono">Post Malone · Lovestream</span></a>
+  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img width="548" height="734" decoding="async" src="img/ig_julie1.jpg" alt="Julie Nox" loading="lazy"><span class="mono">Julie Nox</span></a>
+  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img width="584" height="734" decoding="async" src="img/ig_acdc.jpg" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta" loading="lazy"><span class="mono">AC/DC · Lovestream</span></a>
+  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img width="550" height="734" decoding="async" src="img/ig_mirgova1.jpg" alt="Dominika Mirgová" loading="lazy"><span class="mono">Dominika Mirgová</span></a>
+  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img width="548" height="734" decoding="async" src="img/ig_nigelmarven.jpg" alt="Nigel Marven" loading="lazy"><span class="mono">Nigel Marven</span></a>
+  <a class="igi rv" href="https://www.instagram.com/matus_barta/" target="_blank" rel="noopener noreferrer"><img width="584" height="734" decoding="async" src="img/ig_merch.jpg" alt="Merch" loading="lazy"><span class="mono">Merch</span></a>
  </div>
 </section>
 
@@ -408,7 +409,7 @@ a{color:inherit;text-decoration:none}
 </section>
 
 <section class="zip" id="zip">
- <img class="bh" src="img/blackhole.png" alt="" loading="lazy" decoding="async">
+ <img width="1200" height="477" class="bh" src="img/blackhole.png" alt="" loading="lazy" decoding="async">
  <span class="mono" style="position:relative">Give me some space ✦</span>
  <h2 class="w rv">ZIP Space</h2>
  <p class="rv">Môj ateliér a produkčný dom v Cíferi. U-cykloráma, foto a video produkcia, podcasty, branding aj vlastná výroba tlače a merchu.</p>
@@ -424,7 +425,7 @@ a{color:inherit;text-decoration:none}
   <a class="pill dark" href="tel:+421917844477">0917 844 477</a>
  </div>
  <p class="seo-lead">Fotograf v Bratislave, Trnave a okolí · fashion a editoriálne fotenie · portréty a herecké fotky · kampane pre značky · koncerty a eventy · fotenie v ateliéri ZIP Space v Cíferi</p>
- <div class="foot"><span class="mono">© 2026 Matúš Barta</span><img src="img/zip.png" alt="ZIP Space" loading="lazy" decoding="async"><span class="mono">Bratislava · Cífer</span></div>
+ <div class="foot"><span class="mono">© 2026 Matúš Barta</span><img width="480" height="311" src="img/zip.png" alt="ZIP Space" loading="lazy" decoding="async"><span class="mono">Bratislava · Cífer</span></div>
 </section>
 
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>

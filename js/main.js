@@ -29,6 +29,7 @@
   const imgs = ['f_blue', 'p_satin', 'p_amp', 'f_forest', 'p_blue', 'p_profile', 'p_sky', 'p_boots', 'p_knit', 'p_pink',
     ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(pad)].map(n => `img/${n}.jpg`);
   const N = imgs.length;
+  const DIMS = {"03.jpg":[982,1100],"04.jpg":[968,1100],"14.jpg":[1100,735],"p_pink.jpg":[378,504],"f_red.jpg":[1125,1129],"p_satin.jpg":[784,1300],"09.jpg":[971,1100],"07.jpg":[735,1100],"05.jpg":[735,1100],"12.jpg":[959,1100],"15.jpg":[1100,735],"13.jpg":[885,1100],"08.jpg":[897,1100],"bts.jpg":[732,1300],"p_knit.jpg":[378,506],"p_profile.jpg":[1041,1300],"10.jpg":[1100,735],"og.jpg":[1200,630],"06.jpg":[893,1100],"f_orange.jpg":[1125,1159],"18.jpg":[1100,735],"zip.png":[480,311],"blackhole.png":[1200,477],"02.jpg":[735,1100],"01.jpg":[903,1100],"p_amp.jpg":[731,1300],"16.jpg":[735,1100],"17.jpg":[881,1100],"p_blue.jpg":[1039,1300],"f_blue.jpg":[1110,1192],"11.jpg":[735,1100],"f_forest.jpg":[1103,1132],"p_boots.jpg":[731,1300],"p_sky.jpg":[1125,1223]};
 
   // balíček fotiek v hero
   const deck = $('#deck');
@@ -47,6 +48,8 @@
   });
   const nextCard = () => { top = (top + 1) % cards.length; layoutDeck(); };
   layoutDeck();
+  // vejár sa rozloží raz po načítaní, scroll ho už nehýbe (žiadne sekanie)
+  setTimeout(() => { spread = reduce ? 1 : .85; layoutDeck(); }, 350);
   deck.addEventListener('click', nextCard);
   if (!reduce) every(() => { if (scrollY < innerHeight) nextCard(); }, 2600);
 
@@ -67,6 +70,7 @@
     const f = document.createElement('figure'), im = document.createElement('img'), cap = document.createElement('figcaption');
     if (/\/(10|14|15|18)\.jpg$/.test(src)) f.className = 'wide';
     if (/f_forest|p_sky/.test(src)) f.className = 'sq';
+    const dm = DIMS[src.slice(4)]; if (dm) { im.width = dm[0]; im.height = dm[1]; }
     im.src = src; im.alt = `Fashion a portrétna fotografia ${i + 1} – Matúš Barta, fotograf Bratislava`; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
     cap.className = 'mono'; cap.textContent = pad(i + 1);
     f.append(im, cap); frag.appendChild(f);
@@ -114,7 +118,6 @@
   const onScroll = () => {
     ticking = false;
     const y = scrollY, h = innerHeight;
-    if (y < h * 1.2) { spread = clamp(y / (h * .5)); layoutDeck(); }
     const away = y > 140;
     bar.classList.toggle('hide', away);
     fab.classList.toggle('on', away);
