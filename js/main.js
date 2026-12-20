@@ -49,7 +49,7 @@
   const nextCard = () => { top = (top + 1) % cards.length; layoutDeck(); };
   layoutDeck();
   // vejár sa rozloží raz po načítaní, scroll ho už nehýbe (žiadne sekanie)
-  setTimeout(() => { spread = reduce ? 1 : .85; layoutDeck(); }, 350);
+  setTimeout(() => { spread = innerWidth < 700 ? .5 : .85; layoutDeck(); }, 350);
   deck.addEventListener('click', nextCard);
   if (!reduce) every(() => { if (scrollY < innerHeight) nextCard(); }, 2600);
 
