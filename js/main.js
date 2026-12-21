@@ -1,6 +1,8 @@
 /* Matúš Barta – portfólio */
 (() => {
   'use strict';
+  const EN = document.documentElement.lang === 'en';
+  const BASE = EN ? '../' : '';
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -27,7 +29,7 @@
   document.addEventListener('visibilitychange', () => document.hidden ? stopTimers() : startTimers());
 
   const imgs = ['f_blue', 'p_satin', 'p_amp', 'f_forest', 'p_blue', 'p_profile', 'p_sky', 'p_boots', 'p_knit', 'p_pink',
-    ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(pad)].map(n => `img/${n}.jpg`);
+    ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(pad)].map(n => `${BASE}img/${n}.jpg`);
   const N = imgs.length;
   const DIMS = {"03.jpg":[982,1100],"04.jpg":[968,1100],"14.jpg":[1100,735],"p_pink.jpg":[378,504],"f_red.jpg":[1125,1129],"p_satin.jpg":[784,1300],"09.jpg":[971,1100],"07.jpg":[735,1100],"05.jpg":[735,1100],"12.jpg":[959,1100],"15.jpg":[1100,735],"13.jpg":[885,1100],"08.jpg":[897,1100],"bts.jpg":[732,1300],"p_knit.jpg":[378,506],"p_profile.jpg":[1041,1300],"10.jpg":[1100,735],"og.jpg":[1200,630],"06.jpg":[893,1100],"f_orange.jpg":[1125,1159],"18.jpg":[1100,735],"zip.png":[480,311],"blackhole.png":[1200,477],"02.jpg":[735,1100],"01.jpg":[903,1100],"p_amp.jpg":[731,1300],"16.jpg":[735,1100],"17.jpg":[881,1100],"p_blue.jpg":[1039,1300],"f_blue.jpg":[1110,1192],"11.jpg":[735,1100],"f_forest.jpg":[1103,1132],"p_boots.jpg":[731,1300],"p_sky.jpg":[1125,1223]};
 
@@ -71,7 +73,7 @@
     if (/\/(10|14|15|18)\.jpg$/.test(src)) f.className = 'wide';
     if (/f_forest|p_sky/.test(src)) f.className = 'sq';
     const dm = DIMS[src.slice(4)]; if (dm) { im.width = dm[0]; im.height = dm[1]; }
-    im.src = src; im.alt = `Fashion a portrétna fotografia ${i + 1} – Matúš Barta, fotograf Bratislava`; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
+    im.src = src; im.alt = EN ? `Fashion and portrait photo ${i + 1} – Matúš Barta, photographer, Bratislava` : `Fashion a portrétna fotografia ${i + 1} – Matúš Barta, fotograf Bratislava`; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
     cap.className = 'mono'; cap.textContent = pad(i + 1);
     f.append(im, cap); frag.appendChild(f);
   });
@@ -105,7 +107,7 @@
   const setMenu = open => {
     menu.classList.toggle('on', open);
     document.documentElement.style.overflow = open ? 'hidden' : '';
-    [burger, fab].forEach(b => { b.textContent = open ? 'Zavrieť' : 'Menu'; b.setAttribute('aria-expanded', String(open)); });
+    [burger, fab].forEach(b => { b.textContent = open ? (EN ? 'Close' : 'Zavrieť') : 'Menu'; b.setAttribute('aria-expanded', String(open)); });
     if (open) { const a = $('a', menu); if (a) a.focus({ preventScroll: true }); }
   };
   burger.addEventListener('click', () => setMenu(!isOpen()));

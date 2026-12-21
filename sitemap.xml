@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
  <url>
   <loc>https://matusbarta.eu/</loc>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/"/>
   <lastmod>2026-12-21</lastmod>
   <image:image><image:loc>https://matusbarta.eu/img/01.jpg</image:loc></image:image>
   <image:image><image:loc>https://matusbarta.eu/img/02.jpg</image:loc></image:image>
@@ -164,5 +166,47 @@
 <image:image>
 <image:loc>https://matusbarta.eu/img/c_sanko2.jpg</image:loc>
 </image:image>
+</url>
+<url>
+<loc>https://matusbarta.eu/en/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/eest/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/eest/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/eest/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/en/eest/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/eest/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/eest/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/dotyk-slov/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/dotyk-slov/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/dotyk-slov/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/en/dotyk-slov/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/dotyk-slov/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/dotyk-slov/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/metro/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/metro/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/metro/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/en/metro/</loc>
+<lastmod>2026-12-21</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/metro/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/metro/"/>
 </url>
 </urlset>
