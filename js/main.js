@@ -130,7 +130,8 @@
 
   // kôpky fotiek – striedajú sa iba keď sú na obrazovke
   const visible = new WeakSet();
-  const seen = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)), { rootMargin: '100px' });
+  // keď sa kôpka priblíži k obrazovke, načítaj všetky jej fotky (Safari inak skryté fotky nenačíta)
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { visible.add(e.target); $$('img', e.target).forEach(im => { im.loading = 'eager'; if (!im.complete) im.src = im.src; }); } else visible.delete(e.target); }), { rootMargin: '600px' });
   $$('.stack').forEach(st => {
     const ims = $$('img', st); let k = 0;
     const lay = () => ims.forEach((im, i) => {
@@ -143,7 +144,9 @@
     });
     const adv = () => { k = (k + 1) % ims.length; lay(); };
     lay(); seen.observe(st);
+    st.setAttribute('role', 'button'); st.tabIndex = 0;
     st.addEventListener('click', adv);
+    st.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); adv(); } });
   });
 
   // vlastný kurzor – iba myš a len kým sa hýbe
