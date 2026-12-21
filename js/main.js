@@ -29,7 +29,7 @@
   document.addEventListener('visibilitychange', () => document.hidden ? stopTimers() : startTimers());
 
   const imgs = ['f_blue', 'p_satin', 'p_amp', 'f_forest', 'p_blue', 'p_profile', 'p_sky', 'p_boots', 'p_knit', 'p_pink',
-    ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(pad)].map(n => `${BASE}img/${n}.jpg`);
+    ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(pad)].map(n => `${BASE}img/${n}.webp`);
   const N = imgs.length;
   const DIMS = {"03.jpg":[982,1100],"04.jpg":[968,1100],"14.jpg":[1100,735],"p_pink.jpg":[378,504],"f_red.jpg":[1125,1129],"p_satin.jpg":[784,1300],"09.jpg":[971,1100],"07.jpg":[735,1100],"05.jpg":[735,1100],"12.jpg":[959,1100],"15.jpg":[1100,735],"13.jpg":[885,1100],"08.jpg":[897,1100],"bts.jpg":[732,1300],"p_knit.jpg":[378,506],"p_profile.jpg":[1041,1300],"10.jpg":[1100,735],"og.jpg":[1200,630],"06.jpg":[893,1100],"f_orange.jpg":[1125,1159],"18.jpg":[1100,735],"zip.png":[480,311],"blackhole.png":[1200,477],"02.jpg":[735,1100],"01.jpg":[903,1100],"p_amp.jpg":[731,1300],"16.jpg":[735,1100],"17.jpg":[881,1100],"p_blue.jpg":[1039,1300],"f_blue.jpg":[1110,1192],"11.jpg":[735,1100],"f_forest.jpg":[1103,1132],"p_boots.jpg":[731,1300],"p_sky.jpg":[1125,1223]};
 
@@ -69,9 +69,9 @@
   const frag = document.createDocumentFragment();
   imgs.forEach((src, i) => {
     const f = document.createElement('figure'), im = document.createElement('img'), cap = document.createElement('figcaption');
-    if (/\/(10|14|15|18)\.jpg$/.test(src)) f.className = 'wide';
+    if (/\/(10|14|15|18)\.(jpg|webp)$/.test(src)) f.className = 'wide';
     if (/f_forest|p_sky/.test(src)) f.className = 'sq';
-    const dm = DIMS[src.slice(4)]; if (dm) { im.width = dm[0]; im.height = dm[1]; }
+    const dm = DIMS[src.split('/').pop().replace('.webp', '.jpg')]; if (dm) { im.width = dm[0]; im.height = dm[1]; }
     im.src = src; im.alt = EN ? `Fashion and portrait photo ${i + 1} – Matúš Barta, photographer, Bratislava` : `Fashion a portrétna fotografia ${i + 1} – Matúš Barta, fotograf Bratislava`; im.loading = 'lazy'; im.decoding = 'async'; im.draggable = false;
     cap.className = 'mono'; cap.textContent = pad(i + 1);
     f.append(im, cap); frag.appendChild(f);
@@ -129,9 +129,15 @@
   onScroll(); onTrack();
 
   // kôpky fotiek – striedajú sa iba keď sú na obrazovke
+  // videá zo zákulisia hrajú len keď sú na obrazovke (nesťahujú sa hneď pri otvorení webu)
+  const vids = $$('video.vbg');
+  if (vids.length) {
+    const vo = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { if (!reduce) v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
+    vids.forEach(v => vo.observe(v));
+  }
   const visible = new WeakSet();
   // keď sa kôpka priblíži k obrazovke, načítaj všetky jej fotky (Safari inak skryté fotky nenačíta)
-  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { visible.add(e.target); $$('img', e.target).forEach(im => { im.loading = 'eager'; if (!im.complete) im.src = im.src; }); } else visible.delete(e.target); }), { rootMargin: '600px' });
+  const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { visible.add(e.target); $$('img', e.target).forEach(im => { im.loading = 'eager'; }); } else visible.delete(e.target); }), { rootMargin: '300px' });
   $$('.stack').forEach(st => {
     const ims = $$('img', st); let k = 0;
     const lay = () => ims.forEach((im, i) => {
@@ -140,7 +146,6 @@
       im.style.transform = `translate(${p * 4}%,${p * -3}%) rotate(${p * 3}deg) scale(${1 - p * .05})`;
       im.style.opacity = p > 2 ? 0 : 1;
       im.style.pointerEvents = p ? 'none' : 'auto';
-      if (p === 1) im.loading = 'eager';
     });
     const adv = () => { k = (k + 1) % ims.length; lay(); };
     lay(); seen.observe(st);
