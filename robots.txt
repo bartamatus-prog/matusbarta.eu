@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /statistiky.html
 
 Sitemap: https://matusbarta.eu/sitemap.xml
