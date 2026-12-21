@@ -134,5 +134,29 @@
   <image:image><image:loc>https://matusbarta.eu/img/v_3.jpg</image:loc></image:image>
   <image:image><image:loc>https://matusbarta.eu/img/v_4.jpg</image:loc></image:image>
   <image:image><image:loc>https://matusbarta.eu/img/v_5.jpg</image:loc></image:image>
- </url>
+ <image:image>
+<image:loc>https://matusbarta.eu/img/ds_1.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_2.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_3.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_4.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_5.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_6.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_7.jpg</image:loc>
+</image:image>
+<image:image>
+<image:loc>https://matusbarta.eu/img/ds_8.jpg</image:loc>
+</image:image>
+</url>
 </urlset>
