@@ -53,7 +53,6 @@
   // vejár sa rozloží raz po načítaní, scroll ho už nehýbe (žiadne sekanie)
   setTimeout(() => { spread = innerWidth < 700 ? .5 : .85; layoutDeck(); }, 350);
   deck.addEventListener('click', nextCard);
-  if (!reduce) every(() => { if (scrollY < innerHeight) nextCard(); }, 2600);
 
   // ticker s menami
   const names = ['Post Malone', 'AC/DC', 'David Guetta', 'METRO', 'FVLCRVM', 'Kristie Kardio', 'Pohoda', 'TV JOJ', 'Dominika Mirgová', 'Nigel Marven', 'Grape', 'Refresher', 'SEXTA', 'Ventolin', 'ECO TOUR', 'Thomas Puskailer', 'Slzy Janka Borodáča', 'Lovestream', 'Gwyneth McMullen', 'EEST'];
@@ -145,7 +144,6 @@
     const adv = () => { k = (k + 1) % ims.length; lay(); };
     lay(); seen.observe(st);
     st.addEventListener('click', adv);
-    if (!reduce && ims.length > 1) every(() => { if (visible.has(st)) adv(); }, 2400);
   });
 
   // vlastný kurzor – iba myš a len kým sa hýbe
