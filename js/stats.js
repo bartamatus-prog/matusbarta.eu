@@ -50,8 +50,8 @@
         const vals = await Promise.all(periods.map(q => get(s.code, q)));
         vals.forEach((v, i) => { bs[i].textContent = fmt(v); sums[i] += v; });
         const days = await Promise.all(Array.from({ length: DAYS }, (_, i) => {
-          const d = ymd(ago(DAYS - 1 - i));
-          return get(s.code, `?start=${d}&end=${d}`).catch(() => 0);
+          const d = ymd(ago(DAYS - 1 - i)), e = ymd(ago(DAYS - 2 - i));
+          return get(s.code, `?start=${d}&end=${e}`).catch(() => 0);
         }));
         const max = Math.max(1, ...days);
         const chart = el.querySelector('.chart');
