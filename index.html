@@ -279,6 +279,9 @@ nav .lang,.menu .lang{opacity:.6}
  .work{padding:90px 0 50px}.work .ar{display:none}.work .ctl .count{margin-right:0}
  .track figure{height:56vh;height:56svh}.track figure.wide{height:34vh;height:34svh}
 }
+.also{margin-top:26px;font-size:17px;line-height:1.6;max-width:760px}.also span{opacity:.65}
+.tgrid .tp{grid-row:span 2}.tgrid .bg{grid-column:span 2;grid-row:span 2}
+@media (max-width:820px){.tgrid .tp{grid-row:span 4}}
 </style>
 </head>
 <body>
@@ -289,11 +292,11 @@ nav .lang,.menu .lang{opacity:.6}
 
 <header class="bar">
  <a class="name" href="#top">MATÚŠ BARTA</a>
- <nav><a href="#foto">Foto</a><a href="#kampane">Kampane</a><a href="#eest">EEST</a><a href="#dotykslov">Dotyk Slov</a><a href="#tvjoj">TV JOJ</a><a href="#koncerty">Live</a><a href="#video">Video</a><a href="#fotenie">Cenník</a><a href="#kontakt">Kontakt</a><a href="en/" hreflang="en" lang="en" class="lang">EN</a></nav>
+ <nav><a href="#kampane">Kampane</a><a href="#foto">Foto</a><a href="#eest">EEST</a><a href="#dotykslov">Dotyk Slov</a><a href="#tvjoj">TV JOJ</a><a href="#koncerty">Live</a><a href="#video">Video</a><a href="#fotenie">Cenník</a><a href="#kontakt">Kontakt</a><a href="en/" hreflang="en" lang="en" class="lang">EN</a></nav>
  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <button class="fab" id="fab" aria-controls="menu">Menu</button>
-<div class="menu w" id="menu"><a href="#foto">Foto</a><a href="#kampane">Kampane</a><a href="#eest">EEST</a><a href="#dotykslov">Dotyk Slov</a><a href="#tvjoj">TV JOJ</a><a href="#koncerty">Live</a><a href="#video">Video</a><a href="#fotenie">Cenník</a><a href="#kontakt">Kontakt</a><a href="en/" hreflang="en" lang="en" class="lang">EN</a></div>
+<div class="menu w" id="menu"><a href="#kampane">Kampane</a><a href="#foto">Foto</a><a href="#eest">EEST</a><a href="#dotykslov">Dotyk Slov</a><a href="#tvjoj">TV JOJ</a><a href="#koncerty">Live</a><a href="#video">Video</a><a href="#fotenie">Cenník</a><a href="#kontakt">Kontakt</a><a href="en/" hreflang="en" lang="en" class="lang">EN</a></div>
 
 <section class="hero" id="top">
  <div class="deck" id="deck"></div>
@@ -307,9 +310,25 @@ nav .lang,.menu .lang{opacity:.6}
  <div class="tr w" id="tick"></div>
 </div>
 
+<section class="camp" id="kampane">
+ <div class="head"><h2 class="w rv">Kampane</h2><span class="mono rv">Klienti · festivaly · značky</span></div>
+ <div class="cgrid">
+  <figure class="cc big rv"><div class="stack"><img width="1000" height="986" decoding="async" loading="lazy" src="img/c_metro1.webp" alt="METRO Slovakia kampaň"><img width="1000" height="998" decoding="async" loading="lazy" src="img/c_metro2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="1000" height="1098" decoding="async" loading="lazy" src="img/c_metro3.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>METRO Slovakia</b><span class="mono">kampaň zamestnávateľskej značky</span><a class="more" href="metro/">Celý projekt →</a></figcaption></figure>
+  <figure class="cc rv"><img width="965" height="1060" decoding="async" loading="lazy" src="img/c_pohoda.webp" alt="FVLCRVM pre Pohoda Festival"><figcaption><b>Pohoda Festival</b><span class="mono">FVLCRVM · 2025</span></figcaption></figure>
+  <figure class="cc rv"><img width="962" height="1060" decoding="async" loading="lazy" src="img/c_grape.webp" alt="Kristie Kardio pre Grape Festival"><figcaption><b>Grape Festival</b><span class="mono">Kristie Kardio · 2025</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_osud1.webp" alt="TV JOJ seriál OSUD"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_osud2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>TV JOJ · OSUD</b><span class="mono">kampaň k seriálu · 2026</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="895" height="1200" decoding="async" loading="lazy" src="img/ig_postmalone.webp" alt="Post Malone na Lovestream festivale" style="object-position:center 20%"><img width="584" height="734" decoding="async" loading="lazy" src="img/ig_acdc.webp" alt="AC/DC na Lovestream festivale"></div><figcaption><b>Lovestream × TV JOJ</b><span class="mono">interpreti · hlavný mediálny partner</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_btf1.webp" alt="Behind The Fame"><img width="1000" height="1022" decoding="async" loading="lazy" src="img/c_btf2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Behind The Fame</b><span class="mono">TV JOJ · festival · 2025</span></figcaption></figure>
+   <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_1.webp" alt="Slzy Janka Borodáča"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_4.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_3.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Slzy Janka Borodáča</b><span class="mono">divadlo · plagáty a inscenácie</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_1.webp" alt="Ventolin VENTOFU merch"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_3.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_4.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_5.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Ventolin × FVLCRVM</b><span class="mono">VENTOFU tour · merch</span></figcaption></figure>
+  <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="1113" height="1487" decoding="async" loading="lazy" src="img/c_sanko2.webp" alt="Myles Sanko – plagát Live at Ronnie Scott's London"><img width="1125" height="1122" decoding="async" loading="lazy" src="img/c_sanko1.webp" alt="Myles Sanko – plagát európskeho turné" style="object-fit:contain;background:#3d7f96"></div><figcaption><b>Myles Sanko</b><span class="mono">plagáty k turné · Ronnie Scott's London</span></figcaption></figure>
+  <figure class="cc half full rv"><div class="stack" style="aspect-ratio:3/2"><img width="1179" height="785" decoding="async" loading="lazy" src="img/t_stage.webp" alt="ECO TOUR s Thomasom Puskailerom"><img width="1179" height="787" decoding="async" loading="lazy" src="img/t_actor.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="868" height="1300" decoding="async" loading="lazy" src="img/t_astro.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava" style="object-position:center 30%"></div><figcaption><b>ECO TOUR</b><span class="mono">Thomas Puskailer · ekologická šou pre školy</span></figcaption></figure>
+ </div>
+</section>
+
 <section class="work" id="foto">
  <div class="pin">
-  <div class="head"><h2 class="w">Foto</h2><div class="ctl"><span class="count mono" id="count">01 / 27</span><button class="ar" id="prev" aria-label="Predošlé fotky">←</button><button class="ar" id="next" aria-label="Ďalšie fotky">→</button></div></div>
+  <div class="head"><h2 class="w">Foto</h2><div class="ctl"><span class="count mono" id="count">01 / 15</span><button class="ar" id="prev" aria-label="Predošlé fotky">←</button><button class="ar" id="next" aria-label="Ďalšie fotky">→</button></div></div>
   <div class="track" id="track" tabindex="0" role="region" aria-label="Galéria fotiek"></div>
   <div class="progress"><i id="prog"></i></div>
  </div>
@@ -329,22 +348,6 @@ nav .lang,.menu .lang{opacity:.6}
   </div>
   <p style="margin-top:22px;font-size:15px;opacity:.8">Fotil som pre TV JOJ (seriál SEXTA, OSUD, Behind The Fame), METRO Slovakia, Refresher, festivaly Lovestream, Pohoda a Grape aj divadlo Slzy Janka Borodáča. Asistoval som fotografovi Lukášovi Kimličkovi na kampani pre Eurovea.</p>
  </div>
- </div>
-</section>
-
-<section class="camp" id="kampane">
- <div class="head"><h2 class="w rv">Kampane</h2><span class="mono rv">Klienti · festivaly · značky</span></div>
- <div class="cgrid">
-  <figure class="cc big rv"><div class="stack"><img width="1000" height="986" decoding="async" loading="lazy" src="img/c_metro1.webp" alt="METRO Slovakia kampaň"><img width="1000" height="998" decoding="async" loading="lazy" src="img/c_metro2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="1000" height="1098" decoding="async" loading="lazy" src="img/c_metro3.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>METRO Slovakia</b><span class="mono">kampaň zamestnávateľskej značky</span><a class="more" href="metro/">Celý projekt →</a></figcaption></figure>
-  <figure class="cc rv"><img width="965" height="1060" decoding="async" loading="lazy" src="img/c_pohoda.webp" alt="FVLCRVM pre Pohoda Festival"><figcaption><b>Pohoda Festival</b><span class="mono">FVLCRVM · 2025</span></figcaption></figure>
-  <figure class="cc rv"><img width="962" height="1060" decoding="async" loading="lazy" src="img/c_grape.webp" alt="Kristie Kardio pre Grape Festival"><figcaption><b>Grape Festival</b><span class="mono">Kristie Kardio · 2025</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_osud1.webp" alt="TV JOJ seriál OSUD"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_osud2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>TV JOJ · OSUD</b><span class="mono">kampaň k seriálu · 2026</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="895" height="1200" decoding="async" loading="lazy" src="img/ig_postmalone.webp" alt="Post Malone na Lovestream festivale" style="object-position:center 20%"><img width="584" height="734" decoding="async" loading="lazy" src="img/ig_acdc.webp" alt="AC/DC na Lovestream festivale"></div><figcaption><b>Lovestream × TV JOJ</b><span class="mono">interpreti · hlavný mediálny partner</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:1179/1343"><img width="1000" height="1139" decoding="async" loading="lazy" src="img/c_btf1.webp" alt="Behind The Fame"><img width="1000" height="1022" decoding="async" loading="lazy" src="img/c_btf2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Behind The Fame</b><span class="mono">TV JOJ · festival · 2025</span></figcaption></figure>
-   <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_1.webp" alt="Slzy Janka Borodáča"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_4.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/sj_3.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Slzy Janka Borodáča</b><span class="mono">divadlo · plagáty a inscenácie</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_1.webp" alt="Ventolin VENTOFU merch"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_2.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_3.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_4.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="666" height="890" decoding="async" loading="lazy" src="img/v_5.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"></div><figcaption><b>Ventolin × FVLCRVM</b><span class="mono">VENTOFU tour · merch</span></figcaption></figure>
-  <figure class="cc half rv"><div class="stack" style="aspect-ratio:666/890"><img width="1113" height="1487" decoding="async" loading="lazy" src="img/c_sanko2.webp" alt="Myles Sanko – plagát Live at Ronnie Scott's London"><img width="1125" height="1122" decoding="async" loading="lazy" src="img/c_sanko1.webp" alt="Myles Sanko – plagát európskeho turné" style="object-fit:contain;background:#3d7f96"></div><figcaption><b>Myles Sanko</b><span class="mono">plagáty k turné · Ronnie Scott's London</span></figcaption></figure>
-  <figure class="cc half full rv"><div class="stack" style="aspect-ratio:3/2"><img width="1179" height="785" decoding="async" loading="lazy" src="img/t_stage.webp" alt="ECO TOUR s Thomasom Puskailerom"><img width="1179" height="787" decoding="async" loading="lazy" src="img/t_actor.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava"><img width="868" height="1300" decoding="async" loading="lazy" src="img/t_astro.webp" alt="Fotografia – Matúš Barta, fotograf Bratislava" style="object-position:center 30%"></div><figcaption><b>ECO TOUR</b><span class="mono">Thomas Puskailer · ekologická šou pre školy</span></figcaption></figure>
  </div>
 </section>
 
@@ -381,51 +384,35 @@ nav .lang,.menu .lang{opacity:.6}
  <a class="pill rv" href="dotyk-slov/">Celý projekt →</a> <a class="pill rv" href="https://www.instagram.com/dotykslov/" target="_blank" rel="noopener noreferrer">@dotykslov ↗</a> <a class="pill rv" href="https://www.instagram.com/p/DgFs7JkRY77/" target="_blank" rel="noopener noreferrer">Podcastrofa ↗</a>
 </section>
 
-<section class="live" id="koncerty">
- <div class="head"><h2 class="w rv">Live</h2><span class="mono rv">Koncerty · festivaly · eventy</span></div>
- <div class="livewall">
-  <figure class="lv rv"><div class="stack lvst"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_50cent1.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_50cent2.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"><img width="1300" height="868" decoding="async" loading="lazy" src="img/l_50cent3.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"><img width="717" height="1300" decoding="async" loading="lazy" src="img/l_50cent4.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"></div><span class=mono>50 Cent · 4 foto</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="1177" height="1078" decoding="async" loading="lazy" src="img/l_macklemore1.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_macklemore2.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_macklemore3.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_macklemore4.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"></div><span class=mono>Macklemore · 4 foto</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_ritaora1.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_ritaora2.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_ritaora3.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_ritaora4.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"></div><span class=mono>Rita Ora · 4 foto</span></figure>
-  <figure class="lv rv w2"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_quavo1.webp" alt="Quavo – koncertná fotografia, Matúš Barta"><span class=mono>Quavo</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_tyga1.webp" alt="Tyga – koncertná fotografia, Matúš Barta"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_tyga2.webp" alt="Tyga – koncertná fotografia, Matúš Barta"></div><span class=mono>Tyga · 2 foto</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_welshly1.webp" alt="Welshly Arms – koncertná fotografia, Matúš Barta"><img width="1300" height="868" decoding="async" loading="lazy" src="img/l_welshly2.webp" alt="Welshly Arms – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_welshly3.webp" alt="Welshly Arms – koncertná fotografia, Matúš Barta"><img width="1300" height="868" decoding="async" loading="lazy" src="img/l_welshly4.webp" alt="Welshly Arms – koncertná fotografia, Matúš Barta"></div><span class=mono>Welshly Arms · 4 foto</span></figure>
-  <figure class="lv rv w2"><div class="stack lvst"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_inna1.webp" alt="Inna – koncertná fotografia, Matúš Barta"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_inna2.webp" alt="Inna – koncertná fotografia, Matúš Barta"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_inna3.webp" alt="Inna – koncertná fotografia, Matúš Barta"></div><span class=mono>Inna · 3 foto</span></figure>
-  <figure class="lv rv w2"><div class="stack lvst"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_raydalton2.webp" alt="Ray Dalton – koncertná fotografia, Matúš Barta"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_raydalton1.webp" alt="Ray Dalton – koncertná fotografia, Matúš Barta"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_raydalton3.webp" alt="Ray Dalton – koncertná fotografia, Matúš Barta"></div><span class=mono>Ray Dalton · 3 foto</span></figure>
-  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_tiesto1.webp" alt="Tiësto – koncertná fotografia, Matúš Barta"><span class=mono>Tiësto</span></figure>
-  <figure class="lv rv w2"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_rytmus1.webp" alt="Rytmus – koncertná fotografia, Matúš Barta"><span class=mono>Rytmus</span></figure>
-  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_ego1.webp" alt="Ego – koncertná fotografia, Matúš Barta"><span class=mono>Ego</span></figure>
-  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_nle1.webp" alt="NLE Choppa – koncertná fotografia, Matúš Barta"><span class=mono>NLE Choppa</span></figure>
-  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_6ix9ine1.webp" alt="6ix9ine – koncertná fotografia, Matúš Barta"><span class=mono>6ix9ine</span></figure>
-  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_lilpump1.webp" alt="Lil Pump – koncertná fotografia, Matúš Barta"><span class=mono>Lil Pump</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="378" height="473" decoding="async" loading="lazy" src="img/l_acdc1.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/k_acdc2.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="474" decoding="async" loading="lazy" src="img/l_acdc2.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="472" decoding="async" loading="lazy" src="img/l_acdc3.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>AC/DC · Lovestream · 4 foto</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="378" height="506" decoding="async" loading="lazy" src="img/l_guetta2.webp" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="506" decoding="async" loading="lazy" src="img/l_guetta1.webp" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="504" decoding="async" loading="lazy" src="img/l_guetta3.webp" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>David Guetta · Lovestream · 3 foto</span></figure>
-  <figure class="lv rv w2"><img width="1300" height="869" decoding="async" src="img/k_stage.webp" alt="The Killers" loading="lazy"><span class=mono>The Killers</span></figure>
-  <figure class="lv rv"><div class="stack lvst"><img width="697" height="1300" decoding="async" loading="lazy" src="img/k_rap1.webp" alt="Porsche Boy, Matúš Barta"><img width="1008" height="1300" decoding="async" loading="lazy" src="img/k_rap2.webp" alt="Porsche Boy, Matúš Barta"></div><span class=mono>Porsche Boy · 2 foto</span></figure>
-  <figure class="lv rv"><img width="1041" height="1300" decoding="async" src="img/k_smoke.webp" alt="Injury Reserve" loading="lazy" style="object-position:center 16%"><span class=mono>Injury Reserve</span></figure>
- </div>
-</section>
-
 <section class="tvj" id="tvjoj">
  <div class="head"><div><span class="mono rv">Priečinok · TV JOJ</span><h2 class="w rv">SEXTA</h2></div><span class="mono rv">Seriál TV JOJ · premiéra 12. 1. · týždeň vopred na JOJ play</span></div>
  <div class="tgrid">
   <figure class="tp rv"><img width="557" height="605" decoding="async" loading="lazy" src="img/sx_01.webp" alt="SEXTA plagát"></figure>
-  <figure class="tv rv"><img width="1002" height="605" decoding="async" src="img/sx_02.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_03.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_04.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv bg"><img width="1002" height="605" decoding="async" src="img/sx_02.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
   <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_05.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_06.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_07.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
   <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_08.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_09.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="897" height="601" decoding="async" src="img/sx_10.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_11.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="1003" height="605" decoding="async" src="img/sx_07.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
   <figure class="tv rv"><img width="897" height="601" decoding="async" src="img/sx_12.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
   <figure class="tv rv"><img width="897" height="601" decoding="async" src="img/sx_13.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_14.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv dw"><img width="898" height="601" decoding="async" src="img/sx_15.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
-  <figure class="tv rv dw mw"><img width="898" height="601" decoding="async" src="img/sx_16.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
+  <figure class="tv rv"><img width="898" height="601" decoding="async" src="img/sx_11.webp" alt="SEXTA, seriál TV JOJ – fotky zo zákulisia, Matúš Barta" loading="lazy"></figure>
  </div>
+</section>
+
+<section class="live" id="koncerty">
+ <div class="head"><h2 class="w rv">Live</h2><span class="mono rv">Koncerty · festivaly · eventy</span></div>
+ <div class="livewall">
+  <figure class="lv rv"><div class="stack lvst"><img width="1300" height="868" decoding="async" loading="lazy" src="img/l_50cent3.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_50cent2.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_50cent1.webp" alt="50 Cent – koncertná fotografia, Matúš Barta"></div><span class=mono>50 Cent</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="1177" height="1078" decoding="async" loading="lazy" src="img/l_macklemore1.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_macklemore2.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/l_macklemore3.webp" alt="Macklemore – koncertná fotografia, Matúš Barta"></div><span class=mono>Macklemore</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_ritaora1.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_ritaora2.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_ritaora3.webp" alt="Rita Ora – koncertná fotografia, Matúš Barta"></div><span class=mono>Rita Ora</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="378" height="473" decoding="async" loading="lazy" src="img/l_acdc1.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="868" height="1300" decoding="async" loading="lazy" src="img/k_acdc2.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="474" decoding="async" loading="lazy" src="img/l_acdc2.webp" alt="AC/DC na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>AC/DC · Lovestream</span></figure>
+  <figure class="lv rv w2"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_quavo1.webp" alt="Quavo – koncertná fotografia, Matúš Barta"><span class=mono>Quavo</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_tyga1.webp" alt="Tyga – koncertná fotografia, Matúš Barta"><img width="1300" height="869" decoding="async" loading="lazy" src="img/l_tyga2.webp" alt="Tyga – koncertná fotografia, Matúš Barta"></div><span class=mono>Tyga</span></figure>
+  <figure class="lv rv"><div class="stack lvst"><img width="378" height="506" decoding="async" loading="lazy" src="img/l_guetta2.webp" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="506" decoding="async" loading="lazy" src="img/l_guetta1.webp" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"><img width="378" height="504" decoding="async" loading="lazy" src="img/l_guetta3.webp" alt="David Guetta na festivale Lovestream – koncertná fotografia, Matúš Barta"></div><span class=mono>David Guetta · Lovestream</span></figure>
+  <figure class="lv rv w2"><img width="1300" height="869" decoding="async" src="img/k_stage.webp" alt="The Killers" loading="lazy"><span class=mono>The Killers</span></figure>
+  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_6ix9ine1.webp" alt="6ix9ine – koncertná fotografia, Matúš Barta"><span class=mono>6ix9ine</span></figure>
+  <figure class="lv rv"><img width="869" height="1300" decoding="async" loading="lazy" src="img/l_tiesto1.webp" alt="Tiësto – koncertná fotografia, Matúš Barta"><span class=mono>Tiësto</span></figure>
+ </div>
+ <p class="also rv"><span>Fotil som aj</span> Inna, Rytmus, Ego, Ray Dalton, Welshly Arms, NLE Choppa, Lil Pump, Porsche Boy, Injury Reserve</p>
 </section>
 
 <section class="video" id="video">
@@ -469,7 +456,7 @@ nav .lang,.menu .lang{opacity:.6}
 </section>
 
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=2" defer></script>
 <script src="js/contact.js?v=2" defer></script>
 <script data-goatcounter="https://matusbarta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

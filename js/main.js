@@ -28,16 +28,15 @@
   const stopTimers = () => timers.forEach(t => { clearInterval(t.id); t.id = 0; });
   document.addEventListener('visibilitychange', () => document.hidden ? stopTimers() : startTimers());
 
-  const imgs = ['f_blue', 'p_satin', 'p_amp', 'f_forest', 'p_blue', 'p_profile', 'p_sky', 'p_boots', 'p_knit', 'p_pink',
-    ...[1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18].map(pad)].map(n => `${BASE}img/${n}.webp`);
+  const imgs = ['f_blue', '16', 'p_profile', '07', '08', 'p_amp', '17', '03', 'p_sky', '04', '01', '10', 'p_boots', 'p_satin', '13'].map(n => `${BASE}img/${n}.webp`);
   const N = imgs.length;
   const DIMS = {"03.jpg":[982,1100],"04.jpg":[968,1100],"14.jpg":[1100,735],"p_pink.jpg":[378,504],"f_red.jpg":[1125,1129],"p_satin.jpg":[784,1300],"09.jpg":[971,1100],"07.jpg":[735,1100],"05.jpg":[735,1100],"12.jpg":[959,1100],"15.jpg":[1100,735],"13.jpg":[885,1100],"08.jpg":[897,1100],"bts.jpg":[732,1300],"p_knit.jpg":[378,506],"p_profile.jpg":[1041,1300],"10.jpg":[1100,735],"og.jpg":[1200,630],"06.jpg":[893,1100],"f_orange.jpg":[1125,1159],"18.jpg":[1100,735],"zip.png":[480,311],"blackhole.png":[1200,477],"02.jpg":[735,1100],"01.jpg":[903,1100],"p_amp.jpg":[731,1300],"16.jpg":[735,1100],"17.jpg":[881,1100],"p_blue.jpg":[1039,1300],"f_blue.jpg":[1110,1192],"11.jpg":[735,1100],"f_forest.jpg":[1103,1132],"p_boots.jpg":[731,1300],"p_sky.jpg":[1125,1223]};
 
   // balíček fotiek v hero
   const deck = $('#deck');
-  const cards = [17, 8, 6, 13, 9, 2, 1].map((k, i) => {
+  const cards = ['07', 'p_boots', 'p_profile', '03', '16', 'p_satin', 'f_blue'].map((k, i) => {
     const im = new Image();
-    im.src = imgs[k - 1]; im.alt = ''; im.decoding = 'async';
+    im.src = `${BASE}img/${k}.webp`; im.alt = ''; im.decoding = 'async';
     if (i === 6) im.fetchPriority = 'high';
     deck.appendChild(im); return im;
   });
