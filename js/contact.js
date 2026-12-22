@@ -53,7 +53,8 @@
   // na telefóne je hlavná mailová appka, na počítači Gmail
   const phone = matchMedia('(pointer:coarse)').matches;
   (phone ? app : gmail).classList.add('main');
-  if (phone) app.parentNode.prepend(app);
+  // na počítači bez nastaveného mailového programu by mailto neurobilo nič, preto tam tlačidlo nie je
+  if (phone) app.parentNode.prepend(app); else app.remove();
 
   const build = () => {
     const subject = `${L.subj}: ${v('what')}${v('name') ? ' – ' + v('name') : ''}`;
