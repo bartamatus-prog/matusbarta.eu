@@ -302,4 +302,16 @@
 <xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/metro/"/>
 <xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/metro/"/>
 </url>
+<url>
+<loc>https://matusbarta.eu/sexta/</loc>
+<lastmod>2026-12-26</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/sexta/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/sexta/"/>
+</url>
+<url>
+<loc>https://matusbarta.eu/en/sexta/</loc>
+<lastmod>2026-12-26</lastmod>
+<xhtml:link rel="alternate" hreflang="sk" href="https://matusbarta.eu/sexta/"/>
+<xhtml:link rel="alternate" hreflang="en" href="https://matusbarta.eu/en/sexta/"/>
+</url>
 </urlset>
