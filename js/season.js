@@ -92,7 +92,10 @@
     const n = Math.round((W < 700 ? 22 : 42) * (season === 'leto' ? .4 : season === 'zima' ? 1.3 : .6));
     bits = [...Array(n)].map(() => ({ x: rnd(0, W), y: rnd(-H, H), r: flake === 'dot' ? rnd(1.4, 3.6) : rnd(3.5, 6), v: rnd(22, 55), a: rnd(0, 6), s: rnd(-1.4, 1.4), p: rnd(0, 6), c: pick(S.fall) }));
   }
+  // naplno len na úvode, nižšie na stránke ostane asi 5 %
+  const top = () => Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * .5)));
   const drawBits = (dt, t) => {
+    const vis = top(), keep = Math.max(1, Math.round(bits.length * .05));
     fc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.clearRect(0, 0, W, H);
     const one = (b, sm) => {
       fc.save(); fc.translate(b.x, b.y); fc.rotate(b.a); fc.fillStyle = b.c;
@@ -100,11 +103,13 @@
       else { if (season === 'zima') { fc.shadowColor = 'rgba(30,28,29,.35)'; fc.shadowBlur = 2 * DPR; } shape(fc, flake, b.r); }
       fc.restore();
     };
-    bits.forEach(b => {
+    bits.forEach((b, i) => {
       b.y += b.v * dt; b.x += Math.sin(t / 1400 + b.p) * 16 * dt; b.a += flake === 'dot' ? 0 : b.s * dt;
       if (b.y > H + 12) { b.y = -12; b.x = rnd(0, W); }
-      one(b);
+      const al = i < keep ? 1 : vis;
+      if (al) { fc.globalAlpha = al; one(b); }
     });
+    fc.globalAlpha = 1;
     drops = drops.filter(b => b.y < H + 20);
     drops.forEach(b => { b.vy += 700 * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.a += b.s * 3 * dt; one(b, true); });
   };
@@ -199,7 +204,7 @@
     e.animate([...Array(9)].map((_, i) => { const k = i / 8, yy = y0 + (y1 - y0) * k + Math.sin(k * 9) * (bat ? 42 : 20);
       return { transform: `translate(${x0 + (x1 - x0) * k}px,${yy}px) rotate(${bat ? Math.sin(k * 9) * 14 : (dir > 0 ? -12 : -168)}deg)` }; }), { duration: Math.abs(x1 - x0) / (w < 700 ? .16 : .3) }).onfinish = () => e.remove();
   };
-  const flock = () => { const n = 1 + (Math.random() * 3 | 0), d = Math.random() < .5 ? 1 : -1, y = rnd(.2, .6) * innerHeight; for (let i = 0; i < n; i++) setTimeout(() => fly(undefined, y + rnd(-40, 40), d), i * 260); setTimeout(flock, rnd(14000, 28000)); };
+  const flock = () => { const n = top() || Math.random() < .05 ? 1 + (Math.random() * 3 | 0) : 0, d = Math.random() < .5 ? 1 : -1, y = rnd(.2, .6) * innerHeight; for (let i = 0; i < n; i++) setTimeout(() => fly(undefined, y + rnd(-40, 40), d), i * 260); setTimeout(flock, rnd(14000, 28000)); };
   if (!reduce) setTimeout(flock, 5000);
 
   // ---------- postavičky na náhodných nadpisoch ----------
