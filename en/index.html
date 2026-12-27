@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://matusbarta.goatcounter.com; font-src 'self'; connect-src 'self' https://matusbarta.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://matusbarta.goatcounter.com; font-src 'self'; connect-src 'self' https://matusbarta.goatcounter.com https://api.met.no; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Matúš Barta">
@@ -143,7 +143,7 @@ a{color:inherit;text-decoration:none}
 .contact .big:hover{color:var(--blue)}
 .contact .row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:36px 0 90px}
 .foot{display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid var(--ink);padding-top:18px;gap:12px;flex-wrap:wrap}
-.foot img{height:72px;width:auto}
+.foot img{height:72px;width:auto}.foot .wx{flex-basis:100%;font-size:12px;line-height:1.5}.foot .wx a{color:inherit;text-decoration:underline}
 /* kampane */
 .camp{padding:120px 22px 60px;border-top:2px solid var(--ink)}
 .camp .head,.ig .head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:46px}
@@ -410,12 +410,12 @@ nav .lang,.menu .lang{opacity:.6}
   <a class="pill dark" href="tel:+421917844477">0917 844 477</a>
  </div>
  <p class="seo-lead">Photographer in Bratislava, Trnava and around · fashion and editorial shoots · portraits and actor headshots · brand campaigns · concerts and events · shoots at the ZIP Space studio in Cífer</p>
- <div class="foot"><span class="mono">© 2026 Matúš Barta</span><img width="480" height="311" src="../img/zip.png" alt="ZIP Space" loading="lazy" decoding="async"><span class="mono">Bratislava · Cífer</span></div>
+ <div class="foot"><span class="mono">© 2026 Matúš Barta</span><img width="480" height="311" src="../img/zip.png" alt="ZIP Space" loading="lazy" decoding="async"><span class="mono">Bratislava · Cífer</span><span class="wx">Weather: <a href="https://www.met.no/en">MET Norway</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). It receives your IP address and an approximate location based on your time zone.</span></div>
 </section>
 
 <noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 <script src="../js/main.js?v=2" defer></script>
-<script src="../js/season.js?v=2" defer></script>
+<script src="../js/season.js?v=3" defer></script>
 <script src="../js/contact.js?v=2" defer></script>
 <script data-goatcounter="https://matusbarta.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

@@ -1,5 +1,6 @@
 /* Sezónne drobnosti: padanie, nános na tlačidlách „Napíš mi“ (dá sa zotrieť) a zvieratká na nadpisoch.
-   Sezóna ide podľa dátumu; na skúšku sa dá vynútiť adresou #zima #jar #leto #jesen #halloween */
+   Sezóna ide podľa dátumu; na skúšku sa dá vynútiť adresou #zima #jar #leto #jesen #halloween,
+   počasie #dazd #snezi #slnko #noc #hmla #oblacno alebo spolu, napr. #jesen-dazd */
 (() => {
   'use strict';
   const byDate = d => {
@@ -7,9 +8,9 @@
     if (k >= 1020 && k <= 1102) return 'halloween';
     return k >= 1201 || k < 301 ? 'zima' : k < 601 ? 'jar' : k < 901 ? 'leto' : 'jesen';
   };
-  const forced = () => (location.hash.match(/^#(zima|jar|leto|jesen|halloween)$/) || [])[1];
-  const season = forced() || byDate(new Date());
-  addEventListener('hashchange', () => { if (forced()) location.reload(); });
+  const forced = () => location.hash.match(/^#(zima|jar|leto|jesen|halloween)?-?(dazd|snezi|slnko|noc|hmla|oblacno)?$/) || [];
+  const season = forced()[1] || byDate(new Date());
+  addEventListener('hashchange', () => { const [, s, w] = forced(); if (s && s !== season) location.reload(); else if (s || w) weather(w || ''); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
@@ -49,6 +50,14 @@
   const css = document.createElement('style');
   css.textContent = `
 .sz-fall{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.sz-sky{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s}.sz-sky.on{opacity:1}
+.sz-sky.slnko i,.sz-sky.noc i{position:absolute;left:64%;top:62px;width:clamp(84px,11vw,150px);aspect-ratio:1;border-radius:50%}
+.sz-sky.slnko i{background:#FFC93C;box-shadow:0 0 0 14px rgba(255,201,60,.32),0 0 0 32px rgba(255,201,60,.16),0 0 120px 50px rgba(255,214,102,.5)}
+.sz-sky.noc i{border-radius:50%;box-shadow:inset -.9em -.35em 0 0 #fff;font-size:clamp(26px,3.4vw,46px);transform:rotate(12deg)}
+.sz-sky.hmla{z-index:4}
+.sz-sky.hmla i,.sz-sky.oblacno i{position:absolute;left:-30%;width:160%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.45),rgba(255,255,255,0));animation:sz-mist 26s ease-in-out infinite alternate}
+.sz-sky i:nth-child(1){top:4%}.sz-sky.hmla i:nth-child(2),.sz-sky.oblacno i:nth-child(2){top:34%;animation-duration:34s;animation-direction:alternate-reverse}
+@keyframes sz-mist{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
 .sz-btn{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hero .sub .sz-btn{margin-top:38px}.pcard ul:has(+.sz-btn){margin-bottom:44px}
 .sz-pile{position:absolute;left:-6px;top:-34px;pointer-events:auto}
@@ -61,7 +70,7 @@
 .sz-fly svg{width:100%;height:100%;overflow:visible;fill:currentColor;stroke:${STONE};stroke-width:1.6;paint-order:stroke;animation:sz-flap .32s ease-in-out infinite alternate}
 @keyframes sz-flap{to{transform:scaleY(.45)}}
 @keyframes sz-hop{30%{transform:translateY(-38%) rotate(-9deg) scaleY(1.08)}60%{transform:translateY(0) scale(1.12,.86)}80%{transform:translateY(-8%) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.sz-pet.hop{animation:none}}`;
+@media (prefers-reduced-motion:reduce){.sz-pet.hop,.sz-sky i{animation:none!important}}`;
   document.head.appendChild(css);
   const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
 
@@ -85,27 +94,36 @@
   // ---------- padanie ----------
   const DPR = Math.min(2, devicePixelRatio || 1);
   let bits = [], drops = [], fc, W = 0, H = 0;
+  // čo padá: '' = sezónne, 'snezi', 'dazd'
+  const make = k => {
+    const m = W < 700 ? 1 : 1.9, snow = k === 'snezi' || (!k && season === 'zima');
+    if (k === 'dazd') return [...Array(Math.round(60 * m))].map(() => ({ k, x: rnd(0, W), y: rnd(-H, 0), r: rnd(9, 17), v: rnd(620, 860), p: 0, a: 0, s: 0 }));
+    const n = Math.round(22 * m * (snow ? 1.3 : season === 'leto' ? .4 : .6));
+    return [...Array(n)].map(() => ({ k: snow ? 'snezi' : '', x: rnd(0, W), y: rnd(-H, W && bits.length ? 0 : H), r: snow || flake === 'dot' ? rnd(1.4, 3.6) : rnd(3.5, 6), v: rnd(22, 55), a: rnd(0, 6), s: snow ? 0 : rnd(-1.4, 1.4), p: rnd(0, 6), c: snow ? '#fff' : pick(S.fall) }));
+  };
   if (!reduce) {
     const c = document.createElement('canvas'); c.className = 'sz-fall'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); fc = c.getContext('2d');
     const size = () => { W = innerWidth; H = c.clientHeight; c.width = W * DPR; c.height = H * DPR; };
     size(); addEventListener('resize', size);
-    const n = Math.round((W < 700 ? 22 : 42) * (season === 'leto' ? .4 : season === 'zima' ? 1.3 : .6));
-    bits = [...Array(n)].map(() => ({ x: rnd(0, W), y: rnd(-H, H), r: flake === 'dot' ? rnd(1.4, 3.6) : rnd(3.5, 6), v: rnd(22, 55), a: rnd(0, 6), s: rnd(-1.4, 1.4), p: rnd(0, 6), c: pick(S.fall) }));
+    bits = make('');
   }
   // naplno len na úvode, nižšie na stránke ostane asi 5 %
   const top = () => Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * .5)));
   const drawBits = (dt, t) => {
-    const vis = top(), keep = Math.max(1, Math.round(bits.length * .05));
+    const vis = top(), live = bits.filter(b => !b.out).length, keep = live && Math.max(1, Math.round(live * .05));
+    bits = bits.filter(b => !b.out || b.y < H);
     fc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.clearRect(0, 0, W, H);
     const one = (b, sm) => {
       fc.save(); fc.translate(b.x, b.y); fc.rotate(b.a); fc.fillStyle = b.c;
-      if (season === 'leto' && !sm) fluff(fc, b.r * 1.7);
+      if (b.k === 'dazd') { fc.strokeStyle = '#8698BD'; fc.lineWidth = 1.5; fc.lineCap = 'round'; fc.beginPath(); fc.moveTo(0, 0); fc.lineTo(b.r * .16, -b.r); fc.stroke(); }
+      else if (b.k === 'snezi') { fc.shadowColor = 'rgba(30,28,29,.35)'; fc.shadowBlur = 2 * DPR; shape(fc, 'dot', b.r); }
+      else if (season === 'leto' && !sm) fluff(fc, b.r * 1.7);
       else { if (season === 'zima') { fc.shadowColor = 'rgba(30,28,29,.35)'; fc.shadowBlur = 2 * DPR; } shape(fc, flake, b.r); }
       fc.restore();
     };
     bits.forEach((b, i) => {
-      b.y += b.v * dt; b.x += Math.sin(t / 1400 + b.p) * 16 * dt; b.a += flake === 'dot' ? 0 : b.s * dt;
-      if (b.y > H + 12) { b.y = -12; b.x = rnd(0, W); }
+      b.seen ||= b.y > 0; b.y += b.v * (b.out ? 3 : 1) * dt; b.x += b.k === 'dazd' ? -b.v * .16 * dt : Math.sin(t / 1400 + b.p) * 16 * dt; b.a += b.s * dt;
+      if (b.y > H + 12 && !b.out) { b.y = -12; b.x = rnd(0, W * (b.k === 'dazd' ? 1.15 : 1)); }
       const al = i < keep ? 1 : vis;
       if (al) { fc.globalAlpha = al; one(b); }
     });
@@ -206,6 +224,39 @@
   };
   const flock = () => { const n = top() || Math.random() < .05 ? 1 + (Math.random() * 3 | 0) : 0, d = Math.random() < .5 ? 1 : -1, y = rnd(.2, .6) * innerHeight; for (let i = 0; i < n; i++) setTimeout(() => fly(undefined, y + rnd(-40, 40), d), i * 260); setTimeout(flock, rnd(14000, 28000)); };
   if (!reduce) setTimeout(flock, 5000);
+
+  // ---------- počasie ----------
+  // jasno: nič nepadá; v zime sneží, len keď naozaj sneží; to, čo práve padá, dopadne
+  const weather = w => {
+    if (!reduce) {
+      const kind = w === 'dazd' || w === 'snezi' ? w : !w ? '' : w === 'slnko' || w === 'noc' || season === 'zima' ? null : '';
+      bits = bits.filter(b => b.seen); bits.forEach(b => { b.out = true; });
+      if (kind !== null) bits = make(kind).concat(bits);
+    }
+    document.querySelectorAll('.sz-sky').forEach(e => e.remove());
+    const hero = document.querySelector('.hero');
+    if (!hero || !['slnko', 'noc', 'hmla', 'oblacno'].includes(w)) return;
+    const e = document.createElement('div'); e.className = 'sz-sky ' + w; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<i></i><i></i>'.slice(0, w === 'slnko' || w === 'noc' ? 7 : 14);
+    hero.prepend(e); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('on')));
+  };
+  // symbol z MET Norway, napr. lightrainshowers_day, fair_night, partlycloudy_day
+  const toWx = c => /snow/.test(c) ? 'snezi' : /rain|sleet/.test(c) ? 'dazd' : /^fog/.test(c) ? 'hmla' : /^cloudy/.test(c) ? 'oblacno' : /^(clearsky|fair)/.test(c) ? (/night/.test(c) ? 'noc' : 'slnko') : 'polojasno';
+  const KEY = 'sz-pocasie', dir = document.currentScript?.src || new URL('js/season.js', document.baseURI).href;
+  const load = async () => {
+    try { const c = JSON.parse(sessionStorage.getItem(KEY)); if (c && Date.now() - c.t < 18e5) return weather(c.w); } catch {}
+    try {
+      const signal = AbortSignal.timeout(6000);
+      const zones = await (await fetch(new URL('zones.json', dir), { signal })).json(), at = zones[Intl.DateTimeFormat().resolvedOptions().timeZone];
+      if (!at) return;
+      const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${at[0]}&lon=${at[1]}`, { signal, referrerPolicy: 'origin' });
+      if (!res.ok) return;
+      const ts = (await res.json()).properties.timeseries, d = (ts.filter(q => new Date(q.time) <= Date.now()).pop() || ts[0]).data;
+      const w = toWx((d.next_1_hours || d.next_6_hours).summary.symbol_code);
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), w })); } catch {}
+      weather(w);
+    } catch {} // bez počasia ostáva sezóna podľa dátumu
+  };
+  const f = forced(); if (f[2]) weather(f[2]); else if (!f[1]) load();
 
   // ---------- postavičky na náhodných nadpisoch ----------
   const CAP = .686; // výška verzálok fontu Archivo
