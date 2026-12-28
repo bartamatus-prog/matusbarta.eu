@@ -1,6 +1,5 @@
 /* Sezónne drobnosti: padanie, nános na tlačidlách „Napíš mi“ (dá sa zotrieť) a zvieratká na nadpisoch.
-   Sezóna ide podľa dátumu; na skúšku sa dá vynútiť adresou #zima #jar #leto #jesen #halloween,
-   počasie #dazd #snezi #slnko #noc #hmla #oblacno alebo spolu, napr. #jesen-dazd */
+   Sezóna ide podľa dátumu; na skúšku sa dá vynútiť adresou #zima #jar #leto #jesen #halloween #vianoce #silvester */
 (() => {
   'use strict';
   const byDate = d => {
@@ -8,9 +7,12 @@
     if (k >= 1020 && k <= 1102) return 'halloween';
     return k >= 1201 || k < 301 ? 'zima' : k < 601 ? 'jar' : k < 901 ? 'leto' : 'jesen';
   };
-  const forced = () => location.hash.match(/^#(zima|jar|leto|jesen|halloween)?-?(dazd|snezi|slnko|noc|hmla|oblacno)?$/) || [];
-  const season = forced()[1] || byDate(new Date());
-  addEventListener('hashchange', () => { const [, s, w] = forced(); if (s && s !== season) location.reload(); else if (s || w) weather(w || ''); });
+  const forced = () => (location.hash.match(/^#(zima|jar|leto|jesen|halloween|vianoce|silvester)$/) || [])[1];
+  // sviatky bežia navyše k zime: Santa 6. – 30. 12., ohňostroje 31. 12. – 2. 1.
+  const party = d => { const k = (d.getMonth() + 1) * 100 + d.getDate(); return k >= 1206 && k <= 1230 ? 'vianoce' : k === 1231 || k === 101 || k === 102 ? 'silvester' : ''; };
+  const label = forced(), fest = label ? label : party(new Date());
+  const season = label === 'vianoce' || label === 'silvester' ? 'zima' : label || byDate(new Date());
+  addEventListener('hashchange', () => { if (forced() && forced() !== label) location.reload(); });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
@@ -31,6 +33,8 @@
     slnecnik: `<path d="M32 63V30" stroke="#3E8E4E" stroke-width="3.4"/><path fill="#3E8E4E" d="M32 58C22 57 17 51 16 45 26 45 32 50 32 58ZM32 54C41 53 46 47 47 42 38 42 32 47 32 54Z"/><g class="vrtula" fill="#F6BE1F">${[...Array(12)].map((_, i) => `<ellipse cx="32" cy="7" rx="4" ry="8" transform="rotate(${i * 30} 32 20)"/>`).join('')}</g><circle cx="32" cy="20" r="8" fill="#5B3A22"/>`,
     jezko: `<path fill="#6B4A33" d="M4 58C2 50 5 42 9 40L8 34 15 36 16 28 22 32 26 25 30 31 37 26 38 34 45 33 44 41 50 45 47 60H8Z"/><path fill="#E3BE93" d="M44 42C52 42 58 50 63 54 62 60 54 62 46 62H20C30 60 41 54 44 42Z"/><circle cx="62" cy="54" r="2.6"/><circle cx="51" cy="50" r="1.9"/><path d="M20 62h6M38 62h6" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path fill="#D8332A" d="M20 24a6 6 0 1 1 9 0c-2 5-7 5-9 0Z"/>`,
     hribik: `<path fill="#F5EBDD" stroke="${INK}" stroke-width="1.4" d="M25 34H39C38 46 41 54 43 63H21C23 54 26 46 25 34Z"/><path fill="#D8332A" stroke="${INK}" stroke-width="1.4" d="M5 36C6 16 20 7 32 7S58 16 59 36C46 41 18 41 5 36Z"/><g fill="#fff"><circle cx="20" cy="22" r="4"/><circle cx="36" cy="15" r="3.6"/><circle cx="46" cy="28" r="4.4"/><circle cx="30" cy="31" r="3"/></g>`,
+    raketa: `<path d="M32 50V64" stroke="#8A5A35" stroke-width="3.4" stroke-linecap="round"/><g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"><path fill="#fff" d="M21 38 11 53 23 50ZM43 38 53 53 41 50Z"/><path fill="#2F5BFF" d="M21 18H43V52H21Z"/><path fill="#fff" d="M18 19 32 0 46 19Z"/></g><path fill="#fff" d="M21.8 25 42.2 33V40L21.8 32Z"/><circle cx="26" cy="23" r="2" fill="#fff"/><circle cx="38" cy="44" r="2" fill="#fff"/>`,
+    raketa2: `<path d="M32 50V64" stroke="#8A5A35" stroke-width="3.4" stroke-linecap="round"/><g stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"><path fill="#FFC21A" d="M21 38 11 53 23 50ZM43 38 53 53 41 50Z"/><path fill="#E4402F" d="M21 18H43V52H21Z"/><path fill="#FFC21A" d="M18 19 32 0 46 19Z"/></g><path fill="#FFC21A" d="M21.8 25 42.2 33V40L21.8 32Z"/><circle cx="26" cy="23" r="2" fill="#FFC21A"/><circle cx="38" cy="44" r="2" fill="#FFC21A"/>`,
     tekvica: `<path fill="#4B7A35" d="M30 20C30 12 34 8 40 7L42 12C38 13 36 16 36 21Z"/><g stroke="#B4540C" stroke-width="1.3"><ellipse cx="14" cy="42" rx="12" ry="19" fill="#EE7A17"/><ellipse cx="50" cy="42" rx="12" ry="19" fill="#EE7A17"/><ellipse cx="24" cy="41" rx="13" ry="21" fill="#F58A22"/><ellipse cx="40" cy="41" rx="13" ry="21" fill="#F58A22"/><ellipse cx="32" cy="41" rx="11" ry="22" fill="#FF9A33"/></g><g class="svieti" fill="${INK}"><path d="M15 38 21 28 27 38ZM37 38 43 28 49 38ZM29 45 32 40 35 45ZM12 47 19 50 23 47 28 52 32 49 36 52 41 47 45 50 52 47C48 60 16 60 12 47Z"/></g>`,
     duch: `<path fill="#fff" stroke="${INK}" stroke-width="1.6" d="M12 62V28C12 13 20 4 32 4S52 13 52 28V62L45 56 39 62 32 56 25 62 19 56Z"/><ellipse cx="25" cy="25" rx="3" ry="4.4"/><ellipse cx="39" cy="25" rx="3" ry="4.4"/><ellipse cx="32" cy="37" rx="4" ry="5.6"/>`
   };
@@ -53,12 +57,12 @@
   css.textContent = `
 .sz-fall{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 .sz-sky{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.5s}.sz-sky.on{opacity:1}
-.sz-sky.slnko svg,.sz-sky.noc svg{position:absolute;left:58%;top:44px;width:clamp(118px,13vw,190px);aspect-ratio:1;overflow:visible}
+.sz-sky svg{position:absolute;left:58%;top:44px;width:clamp(118px,13vw,190px);aspect-ratio:1;overflow:visible}
 .sz-sky .otoc{transform-origin:0 0;animation:sz-toc 60s linear infinite}@keyframes sz-toc{to{transform:rotate(360deg)}}
-.sz-sky.hmla{z-index:4}
-.sz-sky.hmla i,.sz-sky.oblacno i{position:absolute;left:-30%;width:160%;height:34%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.45),rgba(255,255,255,0));animation:sz-mist 26s ease-in-out infinite alternate}
-.sz-sky i:nth-child(1){top:4%}.sz-sky.hmla i:nth-child(2),.sz-sky.oblacno i:nth-child(2){top:34%;animation-duration:34s;animation-direction:alternate-reverse}
-@keyframes sz-mist{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+.sz-santa{position:fixed;left:0;top:0;z-index:42;width:clamp(190px,24vw,300px);aspect-ratio:230/68;pointer-events:none}.sz-santa svg{width:100%;height:100%;overflow:visible;display:block}
+.sz-santa .n1,.sz-santa .n2{transform-box:fill-box;transform-origin:50% 0;animation:sz-cval .3s ease-in-out infinite alternate}.sz-santa .n2{animation-direction:alternate-reverse}
+@keyframes sz-cval{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.sz-dar{position:fixed;top:0;z-index:42;width:28px;height:28px;pointer-events:none}.sz-dar svg{width:100%;height:100%;overflow:visible;display:block}
 .sz-btn{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .hero .sub .sz-btn{margin-top:38px}.pcard ul:has(+.sz-btn){margin-bottom:44px}
 .sz-pile{position:absolute;left:-6px;top:-34px;pointer-events:auto}
@@ -73,7 +77,7 @@
 .sz-fly svg{width:100%;height:100%;overflow:visible;fill:currentColor;stroke:${STONE};stroke-width:1.6;paint-order:stroke;animation:sz-flap .32s ease-in-out infinite alternate}
 @keyframes sz-flap{to{transform:scaleY(.45)}}
 @keyframes sz-hop{30%{transform:translateY(-38%) rotate(-9deg) scaleY(1.08)}60%{transform:translateY(0) scale(1.12,.86)}80%{transform:translateY(-8%) rotate(4deg)}}
-@media (prefers-reduced-motion:reduce){.sz-pet.hop,.sz-sky i,.sz-sky .otoc{animation:none!important}}`;
+@media (prefers-reduced-motion:reduce){.sz-pet.hop,.sz-sky .otoc{animation:none!important}}`;
   document.head.appendChild(css);
   const svg = (inner, vb = '0 0 64 64') => `<svg viewBox="${vb}" aria-hidden="true">${inner}</svg>`;
 
@@ -97,47 +101,60 @@
   // ---------- padanie ----------
   const DPR = Math.min(2, devicePixelRatio || 1);
   let bits = [], drops = [], fc, W = 0, H = 0;
-  // čo padá: '' = sezónne, 'snezi', 'dazd'
-  const make = k => {
-    const m = W < 700 ? 1 : 1.9, snow = k === 'snezi' || (!k && season === 'zima');
-    if (k === 'dazd') return [...Array(Math.round(60 * m))].map(() => ({ k, x: rnd(0, W), y: rnd(-H, 0), r: rnd(9, 17), v: rnd(620, 860), p: 0, a: 0, s: 0 }));
-    const n = Math.round(22 * m * (snow ? 1 : season === 'leto' ? .4 : .6));
-    return [...Array(n)].map(() => ({ k: snow ? 'snezi' : '', x: rnd(0, W), y: rnd(-H, W && bits.length ? 0 : H), r: snow || flake === 'dot' ? rnd(1.4, 3.6) : rnd(3.5, 6), v: rnd(22, 55), a: rnd(0, 6), s: snow ? 0 : rnd(-1.4, 1.4), p: rnd(0, 6), c: snow ? '#fff' : pick(S.fall) }));
+  const make = () => {
+    const m = W < 700 ? 1 : 1.9, snow = season === 'zima', n = Math.round(22 * m * (snow ? 1 : season === 'leto' ? .4 : .6));
+    return [...Array(n)].map(() => ({ x: rnd(0, W), y: rnd(-H, H), r: flake === 'dot' ? rnd(1.4, 3.6) : rnd(3.5, 6), v: rnd(22, 55), a: rnd(0, 6), s: snow ? 0 : rnd(-1.4, 1.4), p: rnd(0, 6), c: pick(S.fall) }));
   };
   if (!reduce) {
     const c = document.createElement('canvas'); c.className = 'sz-fall'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c); fc = c.getContext('2d');
     const size = () => { W = innerWidth; H = c.clientHeight; c.width = W * DPR; c.height = H * DPR; };
     size(); addEventListener('resize', size);
-    bits = make('');
+    bits = make();
   }
+  // ohňostroj: raketa vyletí a rozprskne sa do lúčov ako hviezda z loga
+  let fire = [], next = 1;
+  const drawFire = dt => {
+    if ((next -= dt) < 0) {
+      next = rnd(.5, 1.5); if (top() < .5 && Math.random() > .05) next = 1.5;
+      else for (let i = Math.random() < .3 ? 2 : 1; i--;) fire.push({ x: rnd(.1, .9) * W, y: rnd(.1, .42) * H, t: -rnd(.7, .95), R: rnd(55, W < 700 ? 95 : 150), n: pick([12, 16, 20]), a: rnd(0, 6), c: pick(['#2F5BFF', '#FFC21A', '#E4402F', '#fff']) });
+    }
+    fire = fire.filter(f => (f.t += dt) < 1.5);
+    fc.lineCap = 'round';
+    fire.forEach(f => {
+      fc.save(); fc.shadowColor = 'rgba(30,28,29,.35)'; fc.shadowBlur = 2 * DPR; fc.strokeStyle = fc.fillStyle = f.c;
+      if (f.t < 0 && !f.ticho) { const y = f.y + (H - f.y) * f.t * f.t * 1.3; fc.lineWidth = 2.6; fc.beginPath(); fc.moveTo(f.x, y); fc.lineTo(f.x, y + 20 * -f.t + 6); fc.stroke(); }
+      else if (f.t > 0) {
+        const k = f.t / 1.5, far = f.R * (1 - (1 - k) ** 3), near = f.R * k ** 1.5 * .95; fc.globalAlpha = 1 - k ** 3; fc.lineWidth = 3.4 * (1 - k) + .8;
+        for (let i = 0; i < f.n; i++) { const q = f.a + i * 6.2832 / f.n, l = i % 2 ? .72 : 1, c = Math.cos(q) * l, s = Math.sin(q) * l, g = 34 * k * k; fc.beginPath(); fc.moveTo(f.x + c * near, f.y + s * near + g * .6); fc.lineTo(f.x + c * far, f.y + s * far + g); fc.stroke(); }
+      }
+      fc.restore();
+    });
+  };
   // naplno len na úvode, nižšie na stránke ostane asi 5 %
   const top = () => Math.max(0, Math.min(1, 1.5 - scrollY / (innerHeight * .5)));
   const drawBits = (dt, t) => {
-    const vis = top(), live = bits.filter(b => !b.out).length, keep = live && Math.max(1, Math.round(live * .05));
-    bits = bits.filter(b => !b.out || b.y < H);
+    const vis = top(), keep = Math.max(1, Math.round(bits.length * .05));
     fc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.clearRect(0, 0, W, H);
     const one = (b, sm) => {
       fc.save(); fc.translate(b.x, b.y); fc.rotate(b.a); fc.fillStyle = b.c;
-      if (b.k === 'dazd') { fc.strokeStyle = '#8698BD'; fc.lineWidth = 1.5; fc.lineCap = 'round'; fc.beginPath(); fc.moveTo(0, 0); fc.lineTo(b.r * .16, -b.r); fc.stroke(); }
-      else if (b.k === 'snezi') { fc.shadowColor = 'rgba(30,28,29,.35)'; fc.shadowBlur = 2 * DPR; shape(fc, 'dot', b.r); }
-      else if (season === 'leto' && !sm) fluff(fc, b.r * 1.7);
+      if (season === 'leto' && !sm) fluff(fc, b.r * 1.7);
       else { if (season === 'zima') { fc.shadowColor = 'rgba(30,28,29,.35)'; fc.shadowBlur = 2 * DPR; } shape(fc, flake, b.r); }
       fc.restore();
     };
     bits.forEach((b, i) => {
-      b.seen ||= b.y > 0; b.y += b.v * (b.out ? 3 : 1) * dt; b.x += b.k === 'dazd' ? -b.v * .16 * dt : Math.sin(t / 1400 + b.p) * 16 * dt; b.a += b.s * dt;
-      if (b.y > H + 12 && !b.out) { b.y = -12; b.x = rnd(0, W * (b.k === 'dazd' ? 1.15 : 1)); }
+      b.y += b.v * dt; b.x += Math.sin(t / 1400 + b.p) * 16 * dt; b.a += b.s * dt;
+      if (b.y > H + 12) { b.y = -12; b.x = rnd(0, W); }
       const al = i < keep ? 1 : vis;
       if (al) { fc.globalAlpha = al; one(b); }
     });
     fc.globalAlpha = 1;
+    if (fest === 'silvester') drawFire(dt);
     drops = drops.filter(b => b.y < H + 20);
     drops.forEach(b => { b.vy += 700 * dt; b.y += b.vy * dt; b.x += b.vx * dt; b.a += b.s * 3 * dt; one(b, true); });
   };
 
   // ---------- nános na tlačidle ----------
-  const STEP = 3, MAX = 23, UP = 34, WATER = '#B9CCF5';
-  let wet = false; // pri daždi je na tlačidle mláčka namiesto nánosu
+  const STEP = 3, MAX = 23, UP = 34;
   const piles = [...document.querySelectorAll('.hero .sub .cta,.pcard .pill')].map(btn => {
     btn.classList.add('sz-btn'); btn.draggable = false;
     const cv = document.createElement('canvas'); cv.className = 'sz-pile'; cv.setAttribute('aria-hidden', 'true'); btn.appendChild(cv);
@@ -148,11 +165,9 @@
       const n = Math.ceil(w / STEP) + 1, a = rnd(0, 6), b = rnd(0, 6);
       P.goal = [...Array(n)].map((_, i) => {
         const x = i * STEP, e = Math.min(1, Math.min(x, w - x) / 26);
-        if (wet) return 8 * Math.sqrt(Math.max(0, e)) * (.92 + .08 * Math.sin(x / 19 + a));
         return MAX * Math.sqrt(Math.max(0, e)) * (.68 + .2 * Math.sin(x / 23 + a) + .12 * Math.sin(x / 9 + b));
       });
       P.h = P.goal.map(v => v * (reduce ? 1 : .55));
-      P.drip = [.14, .37, .62, .88].map(k => ({ x: w * k + rnd(-8, 8), l: rnd(5, 11) }));
       P.grain = [...Array(Math.round(w * 1.6))].map(() => ({ x: rnd(4, w - 4), k: rnd(.05, .95), r: rnd(.5, 1.1) }));
       P.bits = S.pile === 'blob' ? [] : [...Array(Math.round(w * .75))].map(() => ({ x: rnd(7, w - 7), k: Math.random(), r: rnd(4, 6.4), a: rnd(0, 6), c: pick(S.fall) })).sort((p, q) => q.k - p.k).reverse();
       P.dirty = true;
@@ -162,15 +177,7 @@
     const at = x => { const i = Math.max(0, Math.min(P.h.length - 1, x / STEP)), j = i | 0; return P.h[j] + ((P.h[j + 1] ?? P.h[j]) - P.h[j]) * (i - j); };
     P.draw = () => {
       P.dirty = false; g.setTransform(DPR, 0, 0, DPR, 0, 0); g.clearRect(0, 0, P.w, 60);
-      if (wet) {
-        const lip = x => { const m = Math.min(1, at(x) / 6); return base(x) + m * (3 + P.drip.reduce((q, d) => q + d.l * Math.exp(-((x - d.x) ** 2) / 11), 0)); };
-        g.beginPath(); g.moveTo(0, base(0));
-        for (let x = 0; x <= P.w; x++) g.lineTo(x, base(x) - at(x));
-        for (let x = P.w; x >= 0; x--) g.lineTo(x, at(x) > .4 ? lip(x) : base(x));
-        g.closePath(); g.fillStyle = WATER; g.shadowColor = 'rgba(30,28,29,.35)'; g.shadowBlur = 2 * DPR; g.fill(); g.shadowColor = 'transparent';
-        g.fillStyle = '#fff'; [[.24, 15], [.52, 26], [.78, 11]].forEach(([k, l]) => { const x = P.w * k; if (at(x) > 5) { g.beginPath(); g.ellipse(x, base(x) - at(x) + 3.2, l, 1.3, 0, 0, 7); g.fill(); } });
-        P.drip.forEach(d => { if (at(d.x) > 5) { g.beginPath(); g.arc(d.x - 1, base(d.x) + d.l, 1.1, 0, 7); g.fill(); } });
-      } else if (S.pile === 'blob') {
+      if (S.pile === 'blob') {
         const lip = x => { const h = at(x); return base(x) + Math.min(1, h / 9) * (4.5 + 2.2 * Math.sin(x / 11) + 1.4 * Math.sin(x / 5)); };
         g.beginPath(); g.moveTo(0, base(0));
         for (let x = 0; x <= P.w; x += STEP) g.lineTo(x, base(x) - at(x));
@@ -182,7 +189,7 @@
         const h = at(q.x); if (h < 1.5 || q.k * MAX > h + 3) return;
         g.save(); g.translate(q.x, base(q.x) + 2 - q.k * h); g.rotate(q.a); g.fillStyle = q.c; shape(g, S.pile, q.r); g.restore();
       });
-      if (P.top) { const x = P.w * .76, on = !wet && at(x) > 9; P.top.style.opacity = on ? 1 : 0; P.top.style.transform = `translate(-50%,${-at(x) * .55}px)`; }
+      if (P.top) { const x = P.w * .76, on = at(x) > 9; P.top.style.opacity = on ? 1 : 0; P.top.style.transform = `translate(-50%,${-at(x) * .55}px)`; }
     };
     P.wipe = (cx, cy) => {
       const q = cv.getBoundingClientRect(), x = cx - q.left, y = cy - q.top;
@@ -191,7 +198,7 @@
       P.h.forEach((h, i) => { const d = Math.abs(i * STEP - x); if (d < R && h > 0) { const n = Math.max(0, h - (R - d) * 1.5); took += h - n; P.h[i] = n; } });
       if (took < 1) return;
       P.dirty = true; P.rest = performance.now() + 2500;
-      if (!reduce) for (let i = 0; i < Math.min(7, 1 + took / 9) && drops.length < 160; i++) drops.push({ x: cx + rnd(-12, 12), y: q.top + UP - rnd(0, 14), r: wet || flake === 'dot' ? rnd(1.4, 3.4) : rnd(3.5, 5.5), vx: rnd(-70, 70), vy: rnd(-130, 10), a: rnd(0, 6), s: rnd(-2, 2), ...(wet ? { k: 'snezi', c: WATER } : { c: S.main || pick(S.fall) }) });
+      if (!reduce) for (let i = 0; i < Math.min(7, 1 + took / 9) && drops.length < 160; i++) drops.push({ x: cx + rnd(-12, 12), y: q.top + UP - rnd(0, 14), r: flake === 'dot' ? rnd(1.4, 3.4) : rnd(3.5, 5.5), vx: rnd(-70, 70), vy: rnd(-130, 10), a: rnd(0, 6), s: rnd(-2, 2), c: S.main || pick(S.fall) });
     };
     if (S.top) {
       const e = P.top = document.createElement('span'); e.className = 'sz-pet'; e.setAttribute('aria-hidden', 'true');
@@ -220,10 +227,6 @@
       }); slow = 0;
     }
     piles.forEach(P => { if (P.dirty) P.draw(); });
-    if (wet && Math.random() < dt * 5) { // kvapka čľupne do mláčky
-      const q = pick(piles)?.cv.getBoundingClientRect(), x = rnd(16, (q?.width || 32) - 16);
-      if (q && q.bottom > 0 && q.top < H) for (const v of [-1, 1]) drops.push({ k: 'snezi', c: WATER, x: q.left + x, y: q.top + UP - 7, r: 1.5, vx: v * rnd(18, 45), vy: rnd(-170, -110), a: 0, s: 0 });
-    }
   };
   if (reduce) { const d = () => { piles.forEach(P => { if (P.dirty) P.draw(); }); }; d(); addEventListener('pointermove', d); addEventListener('resize', d); }
   else {
@@ -243,44 +246,42 @@
   const flock = () => { const n = top() || Math.random() < .05 ? 1 + (Math.random() * 3 | 0) : 0, d = Math.random() < .5 ? 1 : -1, y = rnd(.2, .6) * innerHeight; for (let i = 0; i < n; i++) setTimeout(() => fly(undefined, y + rnd(-40, 40), d), i * 260); setTimeout(flock, rnd(14000, 28000)); };
   if (!reduce) setTimeout(flock, 5000);
 
-  // ---------- počasie ----------
-  const burst = (x, y, d, c) => `<g transform="translate(${x} ${y})" style="color:${c}"><g class="otoc"><use href="#st" x="${-d / 2}" y="${-d / 2}" width="${d}" height="${d}"/></g></g>`;
-  const SKY = {
-    slnko: svg(burst(0, 0, 100, '#2F5BFF') + `<circle r="17" fill="#fff"/>`, '-50 -50 100 100'),
-    noc: svg(`<path fill="${INK}" d="M8 -38A38 38 0 1 0 36 16 30 30 0 0 1 8 -38Z"/>` + burst(24, -14, 26, '#2F5BFF') + burst(43, -36, 12, '#fff'), '-50 -50 100 100')
-  };
-  // jasno: nič nepadá; v zime sneží, len keď naozaj sneží; to, čo práve padá, dopadne
-  const weather = w => {
-    if (wet !== (w === 'dazd')) { wet = !wet; piles.forEach(P => { P.w = 0; P.fit(); P.draw(); }); }
-    if (!reduce) {
-      const kind = w === 'dazd' || w === 'snezi' ? w : !w ? '' : w === 'slnko' || w === 'noc' || season === 'zima' ? null : '';
-      bits = bits.filter(b => b.seen); bits.forEach(b => { b.out = true; });
-      if (kind !== null) bits = make(kind).concat(bits);
+  // ---------- Santa so sobmi ----------
+  const deer = (x, nose) => `<g transform="translate(${x} 0)"><g stroke="#5B3A22" stroke-width="3" stroke-linecap="round" fill="none"><g class="n1"><path d="M12 38 8 54"/></g><g class="n2"><path d="M16 38 14 54"/></g><g class="n2"><path d="M32 38 32 54"/></g><g class="n1"><path d="M36 38 38 54"/></g></g><path fill="#8A5A35" d="M8 34C6 26 14 23 22 24L33 23 40 9 50 11 53 16 47 19 43 34C38 42 14 43 8 34ZM8 30 3 24 10 26Z"/><path d="M41 10C36 6 35 1 37 -5M36.500 2 31 -2M44 10C44 5 47 1 51 -3M46 4 52 4" stroke="#5B3A22" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M34 24 42 34" stroke="#D8332A" stroke-width="3"/><circle cx="46" cy="13.500" r="1.300" fill="${INK}"/><circle cx="53" cy="15.500" r="${nose ? 3 : 1.800}" fill="${nose ? '#E4402F' : INK}"/></g>`;
+  const SANTA = `<g stroke-linejoin="round"><path fill="#A9794B" stroke="${INK}" stroke-width="1.200" d="M12 32C2 14 12 2 24 6L27 1 31 7C42 8 42 22 36 34Z"/><path fill="#D8332A" stroke="${INK}" stroke-width="1.200" d="M36 40C34 24 42 17 51 17 61 17 66 26 65 40Z"/><path fill="#fff" d="M46 18H52V40H46Z"/><circle cx="54" cy="11" r="7" fill="#F1C6A2"/><path fill="#fff" d="M48 11C48 23 56 27 61 19 62 15 60 13 58 13 54 15 50 14 48 11Z"/><path fill="#D8332A" d="M46 7C46 -3 54 -7 62 -3L60 5Z"/><path d="M46 7 61 5" stroke="#fff" stroke-width="3.600" stroke-linecap="round"/><circle cx="44" cy="0" r="3" fill="#fff"/><path fill="#D8332A" d="M49 -4 43 -1 46 6Z"/><circle cx="57" cy="10" r="1.200" fill="${INK}"/><path d="M56 25 70 28" stroke="#D8332A" stroke-width="6" stroke-linecap="round"/><circle cx="72" cy="28" r="3" fill="${INK}"/><path fill="#2F5BFF" stroke="${INK}" stroke-width="1.200" d="M4 22C2 40 10 50 24 50H68C80 50 86 42 85 28L78 30C77 36 72 37 66 37H32C22 37 16 32 14 20Z"/><path d="M8 58H76C86 58 91 53 88 46M24 50V58M64 50V58" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linecap="round"/></g><path d="M73 28C96 34 116 26 140 29S180 30 202 29" fill="none" stroke="${INK}" stroke-width="1.200"/>${deer(104)}${deer(168, 1)}`;
+  const GIFT = `<path d="M4 24H60V62H4Z" fill="#2F5BFF"/><path d="M1 16H63V28H1Z" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M27 16H37V62H27Z" fill="#D8332A"/><path d="M32 16C18 16 14 2 23 2 30 2 32 10 32 16 32 10 34 2 41 2 50 2 46 16 32 16Z" fill="none" stroke="#D8332A" stroke-width="5"/>`;
+  let trip = 0;
+  const santa = () => {
+    if (!document.hidden && (top() || Math.random() < .05)) {
+      const e = document.createElement('span'), dir = trip++ % 2 ? -1 : 1; e.className = 'sz-santa'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = svg(SANTA, '0 -8 230 68'); document.body.appendChild(e);
+      const w = innerWidth, me = e.offsetWidth, y = rnd(.09, .2) * innerHeight, ms = (w + me) / (w < 700 ? .1 : .19), x0 = dir > 0 ? -me : w, x1 = dir > 0 ? w : -me;
+      e.animate([...Array(25)].map((_, i) => { const k = i / 24; return { transform: `translate(${x0 + (x1 - x0) * k}px,${y + Math.sin(k * 12) * 13}px) rotate(${Math.cos(k * 12) * 4 * dir}deg) scaleX(${dir})` }; }), { duration: ms }).onfinish = () => e.remove();
+      if (dir < 0) { // každý druhý let zhodí darček, najradšej na „Napíš mi“
+        const b = piles[0]?.btn.getBoundingClientRect(), on = b && b.top > y + 120 && b.bottom < innerHeight, gx = on ? b.left + b.width * .3 : rnd(.25, .7) * w;
+        setTimeout(() => drop(gx, y + 40, on ? b.top - 30 : innerHeight + 40, on), ms * (x0 + me * .8 - gx) / (x0 - x1));
+      }
     }
-    document.querySelectorAll('.sz-sky').forEach(e => e.remove());
-    const hero = document.querySelector('.hero');
-    if (!hero || !['slnko', 'noc', 'hmla', 'oblacno'].includes(w)) return;
-    const e = document.createElement('div'); e.className = 'sz-sky ' + w; e.setAttribute('aria-hidden', 'true'); e.innerHTML = SKY[w] || '<i></i><i></i>';
-    hero.prepend(e); requestAnimationFrame(() => requestAnimationFrame(() => e.classList.add('on')));
+    setTimeout(santa, trip % 2 ? 17000 : 26000);
   };
-  // symbol z MET Norway, napr. lightrainshowers_day, fair_night, partlycloudy_day
-  const toWx = c => /snow/.test(c) ? 'snezi' : /rain|sleet/.test(c) ? 'dazd' : /^fog/.test(c) ? 'hmla' : /^cloudy/.test(c) ? 'oblacno' : /^(clearsky|fair)/.test(c) ? (/night/.test(c) ? 'noc' : 'slnko') : 'polojasno';
-  const KEY = 'sz-pocasie', dir = document.currentScript?.src || new URL('js/season.js', document.baseURI).href;
-  const load = async () => {
-    try { const c = JSON.parse(sessionStorage.getItem(KEY)); if (c && Date.now() - c.t < 18e5) return weather(c.w); } catch {}
-    try {
-      const signal = AbortSignal.timeout(6000);
-      const zones = await (await fetch(new URL('zones.json', dir), { signal })).json(), at = zones[Intl.DateTimeFormat().resolvedOptions().timeZone];
-      if (!at) return;
-      const res = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${at[0]}&lon=${at[1]}`, { signal, referrerPolicy: 'origin' });
-      if (!res.ok) return;
-      const ts = (await res.json()).properties.timeseries, d = (ts.filter(q => new Date(q.time) <= Date.now()).pop() || ts[0]).data;
-      const w = toWx((d.next_1_hours || d.next_6_hours).summary.symbol_code);
-      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), w })); } catch {}
-      weather(w);
-    } catch {} // bez počasia ostáva sezóna podľa dátumu
+  const drop = async (x, y0, y1, stay) => {
+    const g = document.createElement('span'), h = y1 - y0, s0 = scrollY; g.className = 'sz-dar'; g.setAttribute('aria-hidden', 'true'); g.style.left = x - 14 + 'px'; g.innerHTML = svg(GIFT); document.body.appendChild(g);
+    const at = (y, a, o) => ({ transform: `translateY(${y}px) rotate(${a}deg)`, ...o });
+    await g.animate([...Array(13)].map((_, i) => { const k = i / 12; return at(y0 + h * k * k, Math.sin(k * 8) * 22 * (1 - k)); }), { duration: Math.sqrt(h) * 62, fill: 'forwards' }).finished;
+    if (!stay || Math.abs(scrollY - s0) > 4) return g.remove();
+    const off = () => { g.style.marginTop = s0 - scrollY + 'px'; }; addEventListener('scroll', off, { passive: true }); // leží na tlačidle, aj keď sa stránka posúva
+    await g.animate([at(y1, 0), at(y1 - 26, -10), at(y1, 0), at(y1 - 8, 5), at(y1, 0)], { duration: 620, fill: 'forwards' }).finished;
+    await g.animate([at(y1, 0, { opacity: 1 }), at(y1, 0, { opacity: 1, offset: .92 }), at(y1, 0, { opacity: 0 })], { duration: 8000, fill: 'forwards' }).finished;
+    removeEventListener('scroll', off); g.remove();
   };
-  const f = forced(); if (f[2]) weather(f[2]); else if (!f[1]) load();
+  if (fest === 'vianoce' && !reduce) setTimeout(santa, 2500);
+
+  // ---------- slnko cez deň, mesiac v noci ----------
+  const burst = (x, y, d, c) => `<g transform="translate(${x} ${y})" style="color:${c}"><g class="otoc"><use href="#st" x="${-d / 2}" y="${-d / 2}" width="${d}" height="${d}"/></g></g>`;
+  const [rise, set] = season === 'zima' ? [7, 16] : season === 'leto' ? [5, 21] : [6, 19], hour = new Date().getHours(), day = hour >= rise && hour < set;
+  const sky = document.createElement('div'); sky.className = 'sz-sky'; sky.setAttribute('aria-hidden', 'true');
+  sky.innerHTML = svg(day ? burst(0, 0, 100, season === 'leto' ? '#FFC21A' : '#2F5BFF') + '<circle r="17" fill="#fff"/>'
+    : `<path fill="${INK}" d="M8 -38A38 38 0 1 0 36 16 30 30 0 0 1 8 -38Z"/>` + burst(24, -14, 26, '#2F5BFF') + burst(43, -36, 12, '#fff'), '-50 -50 100 100');
+  document.querySelector('.hero')?.prepend(sky); requestAnimationFrame(() => requestAnimationFrame(() => sky.classList.add('on')));
 
   // ---------- čo postavička spraví po ťuknutí ----------
   const EN = document.documentElement.lang === 'en', wait = ms => new Promise(f => setTimeout(f, ms));
@@ -311,7 +312,16 @@
     }
     await back(e, 0);
   };
+  const launch = async e => { // zapáli sa, vyletí a vybuchne na ohňostroj
+    const [c, r] = copy(e), y = Math.max(70, r.top - innerHeight * .42), d = rnd(-30, 30);
+    await run(c, [...Array(13)].map((_, i) => ({ transform: `translate(${i % 2 ? 2.5 : -2.5}px,${i % 3 ? 0 : -2}px)` })), 650);
+    c.firstChild.insertAdjacentHTML('afterbegin', '<path fill="#FFC21A" d="M23 52 32 84 41 52Z"/><path fill="#E4402F" d="M27 52 32 72 37 52Z"/>');
+    await run(c, [{ transform: 'none' }, { transform: `translate(${d}px,${y - r.top}px) rotate(${d / 3}deg)` }], 750, { easing: 'cubic-bezier(.5,0,.9,.7)' }); c.remove();
+    ['#FFC21A', '#2F5BFF', '#E4402F'].forEach((q, i) => fire.push({ x: r.left + r.width / 2 + d + [0, -34, 34][i], y: y + [0, 26, 20][i], t: i ? -.12 * i : 0, R: i ? 70 : 125, n: 16, a: rnd(0, 6), c: q, ticho: true }));
+    await back(e, 5000);
+  };
   const ACT = {
+    raketa: launch, raketa2: launch,
     vrana: bird, lastovicka: bird, sykorka: bird,
     async lopta(e) { // vystrelí z obrazovky
       const [c, r] = copy(e), d = r.left + r.width / 2 < innerWidth / 2 ? 1 : -1, dx = d > 0 ? innerWidth - r.left + 90 : -r.right - 90;
@@ -399,7 +409,7 @@
   };
   const place = () => {
     const mix = a => a.map(v => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map(v => v[1]);
-    const kinds = mix(S.sit);
+    const kinds = (fest === 'silvester' ? ['raketa', 'raketa2'] : []).concat(mix(S.sit));
     mix(heads()).slice(0, 5).forEach((h, i) => {
       const kind = kinds[i % kinds.length], e = document.createElement('span'), at = document.createElement('span'); at.className = 'sz-at';
       e.className = 'sz-pet'; e.dataset.kto = kind; e.setAttribute('aria-hidden', 'true'); e.innerHTML = svg(ART[kind]); at.appendChild(e);
